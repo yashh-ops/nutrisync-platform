@@ -1,0 +1,163 @@
+Exercises: 157 pictures expected in this folder
+Shape: 4:3 landscape, 1000 x 750 px. JPG, PNG or WebP, ideally under 200 KB each.
+File name = the name below + .jpg (or .png / .webp). Copy names exactly.
+
+file name  <-  item
+
+push-up.jpg  <-  Push-up
+incline-push-up.jpg  <-  Incline push-up
+dumbbell-bench-press.jpg  <-  Dumbbell bench press
+barbell-bench-press.jpg  <-  Barbell bench press
+pull-up.jpg  <-  Pull-up
+dumbbell-row.jpg  <-  Dumbbell row
+resistance-band-row.jpg  <-  Resistance band row
+dumbbell-overhead-press.jpg  <-  Dumbbell overhead press
+lateral-raise.jpg  <-  Lateral raise
+dumbbell-bicep-curl.jpg  <-  Dumbbell bicep curl
+bench-triceps-dip.jpg  <-  Bench triceps dip
+bodyweight-squat.jpg  <-  Bodyweight squat
+goblet-squat.jpg  <-  Goblet squat
+barbell-back-squat.jpg  <-  Barbell back squat
+reverse-lunge.jpg  <-  Reverse lunge
+romanian-deadlift.jpg  <-  Romanian deadlift
+glute-bridge.jpg  <-  Glute bridge
+standing-calf-raise.jpg  <-  Standing calf raise
+kettlebell-swing.jpg  <-  Kettlebell swing
+plank.jpg  <-  Plank
+side-plank.jpg  <-  Side plank
+crunch.jpg  <-  Crunch
+mountain-climber.jpg  <-  Mountain climber
+jumping-jacks.jpg  <-  Jumping jacks
+burpee.jpg  <-  Burpee
+running.jpg  <-  Running
+cycling.jpg  <-  Cycling
+skipping-rope.jpg  <-  Skipping rope
+rowing-machine.jpg  <-  Rowing machine
+cat-cow-stretch.jpg  <-  Cat-cow stretch
+kneeling-hip-flexor-stretch.jpg  <-  Kneeling hip flexor stretch
+childs-pose.jpg  <-  Child's pose
+knee-push-up.jpg  <-  Knee push-up
+wide-push-up.jpg  <-  Wide push-up
+decline-push-up.jpg  <-  Decline push-up
+incline-dumbbell-press.jpg  <-  Incline dumbbell press
+dumbbell-fly.jpg  <-  Dumbbell fly
+resistance-band-chest-press.jpg  <-  Resistance band chest press
+inverted-row.jpg  <-  Inverted row
+lat-pulldown-with-band.jpg  <-  Lat pulldown with band
+single-arm-dumbbell-row.jpg  <-  Single-arm dumbbell row
+barbell-bent-over-row.jpg  <-  Barbell bent-over row
+superman-hold.jpg  <-  Superman hold
+deadlift.jpg  <-  Deadlift
+band-pull-apart.jpg  <-  Band pull-apart
+pike-push-up.jpg  <-  Pike push-up
+arnold-press.jpg  <-  Arnold press
+front-raise.jpg  <-  Front raise
+barbell-overhead-press.jpg  <-  Barbell overhead press
+face-pull-with-band.jpg  <-  Face pull with band
+reverse-fly.jpg  <-  Reverse fly
+hammer-curl.jpg  <-  Hammer curl
+barbell-curl.jpg  <-  Barbell curl
+resistance-band-curl.jpg  <-  Resistance band curl
+overhead-triceps-extension.jpg  <-  Overhead triceps extension
+close-grip-push-up.jpg  <-  Close-grip push-up
+triceps-kickback.jpg  <-  Triceps kickback
+jump-squat.jpg  <-  Jump squat
+sumo-squat.jpg  <-  Sumo squat
+bulgarian-split-squat.jpg  <-  Bulgarian split squat
+walking-lunge.jpg  <-  Walking lunge
+step-up.jpg  <-  Step-up
+wall-sit.jpg  <-  Wall sit
+leg-curl-with-band.jpg  <-  Leg curl with band
+single-leg-glute-bridge.jpg  <-  Single-leg glute bridge
+hip-thrust.jpg  <-  Hip thrust
+dumbbell-romanian-deadlift.jpg  <-  Dumbbell Romanian deadlift
+seated-calf-raise.jpg  <-  Seated calf raise
+box-jump.jpg  <-  Box jump
+squat-to-press.jpg  <-  Squat to press
+dead-bug.jpg  <-  Dead bug
+bird-dog.jpg  <-  Bird dog
+bicycle-crunch.jpg  <-  Bicycle crunch
+leg-raise.jpg  <-  Leg raise
+russian-twist.jpg  <-  Russian twist
+hollow-hold.jpg  <-  Hollow hold
+plank-shoulder-tap.jpg  <-  Plank shoulder tap
+hanging-knee-raise.jpg  <-  Hanging knee raise
+ab-wheel-rollout.jpg  <-  Ab wheel rollout
+high-knees.jpg  <-  High knees
+butt-kicks.jpg  <-  Butt kicks
+skater-jumps.jpg  <-  Skater jumps
+jump-lunge.jpg  <-  Jump lunge
+brisk-walking.jpg  <-  Brisk walking
+stair-climbing.jpg  <-  Stair climbing
+swimming-laps.jpg  <-  Swimming laps
+stationary-bike-intervals.jpg  <-  Stationary bike intervals
+treadmill-walk.jpg  <-  Treadmill walk
+elliptical-trainer.jpg  <-  Elliptical trainer
+shadow-boxing.jpg  <-  Shadow boxing
+downward-dog.jpg  <-  Downward dog
+cobra-stretch.jpg  <-  Cobra stretch
+hamstring-stretch.jpg  <-  Hamstring stretch
+quad-stretch.jpg  <-  Quad stretch
+shoulder-circles.jpg  <-  Shoulder circles
+hip-circles.jpg  <-  Hip circles
+thoracic-rotation.jpg  <-  Thoracic rotation
+pigeon-pose.jpg  <-  Pigeon pose
+worlds-greatest-stretch.jpg  <-  World’s greatest stretch
+neck-stretch.jpg  <-  Neck stretch
+kettlebell-goblet-reverse-lunge.jpg  <-  Kettlebell goblet reverse lunge
+kettlebell-deadlift.jpg  <-  Kettlebell deadlift
+kettlebell-halo.jpg  <-  Kettlebell halo
+farmers-carry.jpg  <-  Farmer’s carry
+renegade-row.jpg  <-  Renegade row
+thruster.jpg  <-  Thruster
+bear-crawl.jpg  <-  Bear crawl
+inchworm.jpg  <-  Inchworm
+burpee-without-push-up.jpg  <-  Burpee without push-up
+medicine-ball-slam.jpg  <-  Medicine ball slam
+resistance-band-squat.jpg  <-  Resistance band squat
+banded-lateral-walk.jpg  <-  Banded lateral walk
+pull-up-negative.jpg  <-  Pull-up negative
+chin-up.jpg  <-  Chin-up
+dumbbell-shrug.jpg  <-  Dumbbell shrug
+calf-stretch-against-wall.jpg  <-  Calf stretch against wall
+childs-pose-with-reach.jpg  <-  Child’s pose with reach
+dumbbell-pullover.jpg  <-  Dumbbell pullover
+cable-style-band-fly.jpg  <-  Cable-style band fly
+archer-push-up.jpg  <-  Archer push-up
+diamond-push-up.jpg  <-  Diamond push-up
+seated-cable-style-band-row.jpg  <-  Seated cable-style band row
+t-bar-row-dumbbell.jpg  <-  T-bar row (dumbbell)
+good-morning.jpg  <-  Good morning
+lateral-raise-with-band.jpg  <-  Lateral raise with band
+upright-row.jpg  <-  Upright row
+pike-press-wall.jpg  <-  Pike press (wall)
+concentration-curl.jpg  <-  Concentration curl
+incline-dumbbell-curl.jpg  <-  Incline dumbbell curl
+bench-dip.jpg  <-  Bench dip
+skull-crusher.jpg  <-  Skull crusher
+goblet-squat-pulse.jpg  <-  Goblet squat pulse
+reverse-lunge-to-knee-drive.jpg  <-  Reverse lunge to knee drive
+curtsy-lunge.jpg  <-  Curtsy lunge
+pistol-squat-to-box.jpg  <-  Pistol squat to box
+nordic-hamstring-curl-assisted.jpg  <-  Nordic hamstring curl (assisted)
+glute-kickback-with-band.jpg  <-  Glute kickback with band
+donkey-kick.jpg  <-  Donkey kick
+fire-hydrant.jpg  <-  Fire hydrant
+standing-calf-raise-on-step.jpg  <-  Standing calf raise on step
+tibialis-raise.jpg  <-  Tibialis raise
+v-up.jpg  <-  V-up
+flutter-kick.jpg  <-  Flutter kick
+side-plank-with-hip-dip.jpg  <-  Side plank with hip dip
+cable-style-woodchop-with-band.jpg  <-  Cable-style woodchop with band
+toe-touch-crunch.jpg  <-  Toe touch crunch
+jump-rope.jpg  <-  Jump rope
+battle-rope-waves.jpg  <-  Battle rope waves
+cycling-outdoors.jpg  <-  Cycling outdoors
+hill-walking.jpg  <-  Hill walking
+dance-workout.jpg  <-  Dance workout
+suryanamaskar-sun-salutation.jpg  <-  Suryanamaskar (sun salutation)
+butterfly-stretch.jpg  <-  Butterfly stretch
+seated-spinal-twist.jpg  <-  Seated spinal twist
+wrist-and-forearm-stretch.jpg  <-  Wrist and forearm stretch
+ankle-circles.jpg  <-  Ankle circles
+supine-twist.jpg  <-  Supine twist

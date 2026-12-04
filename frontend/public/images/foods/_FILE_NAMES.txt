@@ -1,0 +1,353 @@
+Foods: 347 pictures expected in this folder
+Shape: 4:3 landscape, 1000 x 750 px. JPG, PNG or WebP, ideally under 200 KB each.
+File name = the name below + .jpg (or .png / .webp). Copy names exactly.
+
+file name  <-  item
+
+roti-whole-wheat-chapati.jpg  <-  Roti (whole wheat chapati)
+white-rice-cooked.jpg  <-  White rice, cooked
+poha-cooked.jpg  <-  Poha (cooked)
+upma.jpg  <-  Upma
+whole-wheat-bread.jpg  <-  Whole wheat bread
+oats-dry-rolled.jpg  <-  Oats, dry (rolled)
+pasta-cooked.jpg  <-  Pasta, cooked
+quinoa-cooked.jpg  <-  Quinoa, cooked
+toor-dal-cooked.jpg  <-  Toor dal, cooked
+moong-dal-cooked.jpg  <-  Moong dal, cooked
+rajma-cooked.jpg  <-  Rajma, cooked
+chana-masala.jpg  <-  Chana masala
+paneer.jpg  <-  Paneer
+curd-dahi-whole-milk.jpg  <-  Curd (dahi), whole milk
+greek-yogurt-plain.jpg  <-  Greek yogurt, plain
+egg-boiled.jpg  <-  Egg, boiled
+milk-whole.jpg  <-  Milk, whole
+potato-boiled.jpg  <-  Potato, boiled
+spinach-cooked.jpg  <-  Spinach, cooked
+broccoli-cooked.jpg  <-  Broccoli, cooked
+tomato-raw.jpg  <-  Tomato, raw
+cucumber-raw.jpg  <-  Cucumber, raw
+sweet-potato-baked.jpg  <-  Sweet potato, baked
+banana.jpg  <-  Banana
+apple.jpg  <-  Apple
+mango.jpg  <-  Mango
+papaya.jpg  <-  Papaya
+avocado.jpg  <-  Avocado
+chicken-breast-cooked.jpg  <-  Chicken breast, cooked
+chicken-curry.jpg  <-  Chicken curry
+salmon-cooked.jpg  <-  Salmon, cooked
+tofu-firm.jpg  <-  Tofu, firm
+almonds.jpg  <-  Almonds
+peanuts-roasted.jpg  <-  Peanuts, roasted
+ghee.jpg  <-  Ghee
+olive-oil.jpg  <-  Olive oil
+butter.jpg  <-  Butter
+sugar.jpg  <-  Sugar
+idli.jpg  <-  Idli
+plain-dosa.jpg  <-  Plain dosa
+sambar.jpg  <-  Sambar
+aloo-paratha.jpg  <-  Aloo paratha
+samosa.jpg  <-  Samosa
+chicken-biryani.jpg  <-  Chicken biryani
+masala-chai-with-milk-and-sugar.jpg  <-  Masala chai (with milk and sugar)
+orange-juice.jpg  <-  Orange juice
+brown-rice-cooked.jpg  <-  Brown rice, cooked
+jowar-roti.jpg  <-  Jowar roti
+bajra-roti.jpg  <-  Bajra roti
+ragi-roti.jpg  <-  Ragi roti
+missi-roti.jpg  <-  Missi roti
+plain-naan.jpg  <-  Plain naan
+tandoori-roti.jpg  <-  Tandoori roti
+plain-paratha.jpg  <-  Plain paratha
+puri.jpg  <-  Puri
+jeera-rice.jpg  <-  Jeera rice
+vegetable-pulao.jpg  <-  Vegetable pulao
+curd-rice.jpg  <-  Curd rice
+lemon-rice.jpg  <-  Lemon rice
+dalia-broken-wheat-cooked.jpg  <-  Dalia (broken wheat), cooked
+semolina-suji-dry.jpg  <-  Semolina (suji), dry
+wheat-flour-atta-whole.jpg  <-  Wheat flour (atta), whole
+ragi-finger-millet-flour.jpg  <-  Ragi (finger millet) flour
+rice-flour.jpg  <-  Rice flour
+cornflakes.jpg  <-  Cornflakes
+muesli-no-added-sugar.jpg  <-  Muesli (no added sugar)
+white-bread.jpg  <-  White bread
+multigrain-bread.jpg  <-  Multigrain bread
+pav-bread-roll.jpg  <-  Pav (bread roll)
+egg-noodles-cooked.jpg  <-  Egg noodles, cooked
+couscous-cooked.jpg  <-  Couscous, cooked
+millet-foxtail-cooked.jpg  <-  Millet (foxtail), cooked
+corn-on-the-cob-boiled.jpg  <-  Corn on the cob, boiled
+masoor-dal-cooked.jpg  <-  Masoor dal, cooked
+urad-dal-cooked.jpg  <-  Urad dal, cooked
+chana-dal-cooked.jpg  <-  Chana dal, cooked
+dal-tadka.jpg  <-  Dal tadka
+dal-makhani.jpg  <-  Dal makhani
+chickpeas-kala-chana-boiled.jpg  <-  Chickpeas (kala chana), boiled
+kabuli-chana-chole-boiled.jpg  <-  Kabuli chana (chole), boiled
+moong-sprouts.jpg  <-  Moong sprouts
+black-beans-cooked.jpg  <-  Black beans, cooked
+lentil-soup.jpg  <-  Lentil soup
+soya-chunks-dry.jpg  <-  Soya chunks, dry
+besan-gram-flour.jpg  <-  Besan (gram flour)
+hummus.jpg  <-  Hummus
+sambar-home-style.jpg  <-  Sambar (home style)
+egg-whole-raw.jpg  <-  Egg, whole raw
+egg-white.jpg  <-  Egg white
+omelette-plain-2-eggs.jpg  <-  Omelette (plain, 2 eggs)
+egg-bhurji.jpg  <-  Egg bhurji
+toned-milk.jpg  <-  Toned milk
+skimmed-milk.jpg  <-  Skimmed milk
+buttermilk-chaas.jpg  <-  Buttermilk (chaas)
+lassi-sweet.jpg  <-  Lassi, sweet
+curd-dahi-low-fat.jpg  <-  Curd (dahi), low fat
+cheddar-cheese.jpg  <-  Cheddar cheese
+mozzarella-cheese.jpg  <-  Mozzarella cheese
+cottage-cheese-low-fat.jpg  <-  Cottage cheese (low fat)
+khoa-mawa.jpg  <-  Khoa (mawa)
+onion-raw.jpg  <-  Onion, raw
+carrot-raw.jpg  <-  Carrot, raw
+cauliflower-cooked.jpg  <-  Cauliflower, cooked
+cabbage-cooked.jpg  <-  Cabbage, cooked
+green-peas-boiled.jpg  <-  Green peas, boiled
+french-beans-cooked.jpg  <-  French beans, cooked
+okra-bhindi-cooked.jpg  <-  Okra (bhindi), cooked
+brinjal-eggplant-cooked.jpg  <-  Brinjal (eggplant), cooked
+bottle-gourd-cooked.jpg  <-  Bottle gourd, cooked
+bitter-gourd-cooked.jpg  <-  Bitter gourd, cooked
+pumpkin-cooked.jpg  <-  Pumpkin, cooked
+capsicum-bell-pepper-raw.jpg  <-  Capsicum (bell pepper), raw
+beetroot-boiled.jpg  <-  Beetroot, boiled
+mushrooms-cooked.jpg  <-  Mushrooms, cooked
+methi-fenugreek-leaves-cooked.jpg  <-  Methi (fenugreek leaves), cooked
+lettuce-raw.jpg  <-  Lettuce, raw
+zucchini-cooked.jpg  <-  Zucchini, cooked
+aloo-gobi.jpg  <-  Aloo gobi
+palak-paneer.jpg  <-  Palak paneer
+mixed-vegetable-curry.jpg  <-  Mixed vegetable curry
+bhindi-masala.jpg  <-  Bhindi masala
+baingan-bharta.jpg  <-  Baingan bharta
+orange.jpg  <-  Orange
+guava.jpg  <-  Guava
+pomegranate-seeds.jpg  <-  Pomegranate seeds
+watermelon.jpg  <-  Watermelon
+muskmelon.jpg  <-  Muskmelon
+grapes.jpg  <-  Grapes
+pineapple.jpg  <-  Pineapple
+pear.jpg  <-  Pear
+strawberries.jpg  <-  Strawberries
+blueberries.jpg  <-  Blueberries
+kiwi.jpg  <-  Kiwi
+dates-dried.jpg  <-  Dates, dried
+raisins.jpg  <-  Raisins
+coconut-fresh.jpg  <-  Coconut, fresh
+lemon-juice.jpg  <-  Lemon juice
+chicken-thigh-cooked-skinless.jpg  <-  Chicken thigh, cooked (skinless)
+chicken-tikka.jpg  <-  Chicken tikka
+tandoori-chicken.jpg  <-  Tandoori chicken
+butter-chicken.jpg  <-  Butter chicken
+mutton-curry.jpg  <-  Mutton curry
+lamb-mutton-cooked-lean.jpg  <-  Lamb (mutton), cooked lean
+egg-curry.jpg  <-  Egg curry
+fish-curry-rohu.jpg  <-  Fish curry (rohu)
+rohu-cooked.jpg  <-  Rohu, cooked
+pomfret-cooked.jpg  <-  Pomfret, cooked
+prawns-cooked.jpg  <-  Prawns, cooked
+tuna-canned-in-water.jpg  <-  Tuna, canned in water
+soya-milk-unsweetened.jpg  <-  Soya milk, unsweetened
+tempeh.jpg  <-  Tempeh
+tofu-bhurji.jpg  <-  Tofu bhurji
+cashews.jpg  <-  Cashews
+walnuts.jpg  <-  Walnuts
+pistachios.jpg  <-  Pistachios
+peanut-butter.jpg  <-  Peanut butter
+chia-seeds.jpg  <-  Chia seeds
+flax-seeds.jpg  <-  Flax seeds
+sunflower-seeds.jpg  <-  Sunflower seeds
+pumpkin-seeds.jpg  <-  Pumpkin seeds
+sesame-seeds.jpg  <-  Sesame seeds
+makhana-fox-nuts-roasted.jpg  <-  Makhana (fox nuts), roasted
+mustard-oil.jpg  <-  Mustard oil
+coconut-oil.jpg  <-  Coconut oil
+sunflower-oil.jpg  <-  Sunflower oil
+jaggery.jpg  <-  Jaggery
+honey.jpg  <-  Honey
+mayonnaise.jpg  <-  Mayonnaise
+vegetable-sandwich-grilled.jpg  <-  Vegetable sandwich (grilled)
+veg-burger.jpg  <-  Veg burger
+margherita-pizza.jpg  <-  Margherita pizza
+veg-fried-rice.jpg  <-  Veg fried rice
+hakka-noodles-veg.jpg  <-  Hakka noodles (veg)
+veg-biryani.jpg  <-  Veg biryani
+paneer-butter-masala.jpg  <-  Paneer butter masala
+rajma-chawal.jpg  <-  Rajma chawal
+chole-bhature.jpg  <-  Chole bhature
+masala-dosa.jpg  <-  Masala dosa
+medu-vada.jpg  <-  Medu vada
+uttapam.jpg  <-  Uttapam
+pav-bhaji.jpg  <-  Pav bhaji
+dhokla.jpg  <-  Dhokla
+khichdi-dal-and-rice.jpg  <-  Khichdi (dal and rice)
+thepla.jpg  <-  Thepla
+vegetable-soup.jpg  <-  Vegetable soup
+tomato-soup.jpg  <-  Tomato soup
+chicken-soup.jpg  <-  Chicken soup
+gulab-jamun.jpg  <-  Gulab jamun
+kheer.jpg  <-  Kheer
+ladoo-besan.jpg  <-  Ladoo (besan)
+pasta-in-tomato-sauce.jpg  <-  Pasta in tomato sauce
+french-fries.jpg  <-  French fries
+vegetable-momos-steamed.jpg  <-  Vegetable momos (steamed)
+protein-bar.jpg  <-  Protein bar
+black-coffee.jpg  <-  Black coffee
+filter-coffee-with-milk-and-sugar.jpg  <-  Filter coffee with milk and sugar
+green-tea-unsweetened.jpg  <-  Green tea, unsweetened
+coconut-water.jpg  <-  Coconut water
+nimbu-pani-sweetened.jpg  <-  Nimbu pani (sweetened)
+sugarcane-juice.jpg  <-  Sugarcane juice
+cola.jpg  <-  Cola
+mango-lassi.jpg  <-  Mango lassi
+banana-shake.jpg  <-  Banana shake
+protein-shake-whey-with-water.jpg  <-  Protein shake (whey, with water)
+apple-juice.jpg  <-  Apple juice
+tea-without-milk-or-sugar.jpg  <-  Tea without milk or sugar
+idiyappam.jpg  <-  Idiyappam
+appam.jpg  <-  Appam
+pesarattu.jpg  <-  Pesarattu
+set-dosa.jpg  <-  Set dosa
+oats-porridge-with-milk.jpg  <-  Oats porridge with milk
+whole-wheat-pasta-cooked.jpg  <-  Whole wheat pasta, cooked
+rice-parboiled-cooked.jpg  <-  Rice, parboiled, cooked
+barley-cooked.jpg  <-  Barley, cooked
+rye-bread.jpg  <-  Rye bread
+pita-bread.jpg  <-  Pita bread
+tortilla-wheat.jpg  <-  Tortilla (wheat)
+rice-cakes-puffed.jpg  <-  Rice cakes (puffed)
+murmura-puffed-rice.jpg  <-  Murmura (puffed rice)
+poha-flattened-rice-dry.jpg  <-  Poha, flattened rice (dry)
+matki-sprouts.jpg  <-  Matki sprouts
+lobia-black-eyed-peas-boiled.jpg  <-  Lobia (black-eyed peas), boiled
+green-gram-whole-moong-boiled.jpg  <-  Green gram (whole moong), boiled
+horse-gram-kulthi-boiled.jpg  <-  Horse gram (kulthi), boiled
+peanuts-boiled.jpg  <-  Peanuts, boiled
+edamame-boiled.jpg  <-  Edamame, boiled
+baked-beans.jpg  <-  Baked beans
+sundal-chickpea.jpg  <-  Sundal (chickpea)
+usal-sprouted-curry.jpg  <-  Usal (sprouted curry)
+paneer-low-fat.jpg  <-  Paneer, low fat
+hung-curd.jpg  <-  Hung curd
+raita-cucumber.jpg  <-  Raita (cucumber)
+egg-fried.jpg  <-  Egg, fried
+egg-poached.jpg  <-  Egg, poached
+boiled-egg-white-only.jpg  <-  Boiled egg, white only
+almond-milk-unsweetened.jpg  <-  Almond milk, unsweetened
+oat-milk.jpg  <-  Oat milk
+condensed-milk-sweetened.jpg  <-  Condensed milk, sweetened
+cream-fresh.jpg  <-  Cream (fresh)
+ice-cream-vanilla.jpg  <-  Ice cream, vanilla
+shrikhand.jpg  <-  Shrikhand
+spinach-raw.jpg  <-  Spinach, raw
+broccoli-raw.jpg  <-  Broccoli, raw
+cucumber-with-skin.jpg  <-  Cucumber with skin
+radish-mooli-raw.jpg  <-  Radish (mooli), raw
+drumstick-moringa-pods.jpg  <-  Drumstick (moringa pods)
+ridge-gourd-cooked.jpg  <-  Ridge gourd, cooked
+cluster-beans-cooked.jpg  <-  Cluster beans, cooked
+raw-banana-cooked.jpg  <-  Raw banana, cooked
+yam-suran-cooked.jpg  <-  Yam (suran), cooked
+corn-kernels-boiled.jpg  <-  Corn kernels, boiled
+cherry-tomatoes.jpg  <-  Cherry tomatoes
+asparagus-cooked.jpg  <-  Asparagus, cooked
+green-salad-mixed.jpg  <-  Green salad (mixed)
+aloo-jeera.jpg  <-  Aloo jeera
+gobi-manchurian-dry.jpg  <-  Gobi manchurian (dry)
+matar-paneer.jpg  <-  Matar paneer
+kadhi-pakora.jpg  <-  Kadhi pakora
+lauki-kofta-curry.jpg  <-  Lauki kofta curry
+papaya-ripe.jpg  <-  Papaya, ripe
+chikoo-sapota.jpg  <-  Chikoo (sapota)
+custard-apple.jpg  <-  Custard apple
+jackfruit-ripe.jpg  <-  Jackfruit, ripe
+lychee.jpg  <-  Lychee
+jamun.jpg  <-  Jamun
+amla-indian-gooseberry.jpg  <-  Amla (Indian gooseberry)
+fig-fresh.jpg  <-  Fig, fresh
+dried-figs.jpg  <-  Dried figs
+apricot-dried.jpg  <-  Apricot, dried
+cranberries-dried.jpg  <-  Cranberries, dried
+grapefruit.jpg  <-  Grapefruit
+plum.jpg  <-  Plum
+peach.jpg  <-  Peach
+chicken-breast-grilled.jpg  <-  Chicken breast, grilled
+chicken-keema.jpg  <-  Chicken keema
+keema-matar.jpg  <-  Keema matar
+mutton-biryani.jpg  <-  Mutton biryani
+fish-fry-shallow.jpg  <-  Fish fry (shallow)
+sardines-canned-in-oil.jpg  <-  Sardines, canned in oil
+mackerel-bangda-cooked.jpg  <-  Mackerel (bangda), cooked
+crab-cooked.jpg  <-  Crab, cooked
+turkey-breast-cooked.jpg  <-  Turkey breast, cooked
+soya-chaap.jpg  <-  Soya chaap
+soya-milk-paneer-tofu-grilled.jpg  <-  Soya milk paneer (tofu), grilled
+hazelnuts.jpg  <-  Hazelnuts
+macadamia-nuts.jpg  <-  Macadamia nuts
+brazil-nuts.jpg  <-  Brazil nuts
+almond-butter.jpg  <-  Almond butter
+tahini.jpg  <-  Tahini
+roasted-chana-dry.jpg  <-  Roasted chana (dry)
+mixed-nuts-roasted.jpg  <-  Mixed nuts, roasted
+trail-mix.jpg  <-  Trail mix
+white-sugar.jpg  <-  White sugar
+brown-sugar.jpg  <-  Brown sugar
+maple-syrup.jpg  <-  Maple syrup
+margarine.jpg  <-  Margarine
+groundnut-oil.jpg  <-  Groundnut oil
+rice-bran-oil.jpg  <-  Rice bran oil
+tomato-ketchup.jpg  <-  Tomato ketchup
+green-chutney-mint-coriander.jpg  <-  Green chutney (mint-coriander)
+peanut-chutney.jpg  <-  Peanut chutney
+coconut-chutney.jpg  <-  Coconut chutney
+samosa-potato.jpg  <-  Samosa (potato)
+kachori-dal.jpg  <-  Kachori (dal)
+pani-puri-6-pieces.jpg  <-  Pani puri (6 pieces)
+bhel-puri.jpg  <-  Bhel puri
+vada-pav.jpg  <-  Vada pav
+misal-pav.jpg  <-  Misal pav
+sabudana-khichdi.jpg  <-  Sabudana khichdi
+rava-upma.jpg  <-  Rava upma
+rava-idli.jpg  <-  Rava idli
+bisi-bele-bath.jpg  <-  Bisi bele bath
+pongal-ven.jpg  <-  Pongal (ven)
+tamarind-rice-puliyogare.jpg  <-  Tamarind rice (puliyogare)
+curd-rice-tempered.jpg  <-  Curd rice (tempered)
+pasta-alfredo.jpg  <-  Pasta alfredo
+veg-sandwich-cold-with-butter.jpg  <-  Veg sandwich (cold, with butter)
+grilled-cheese-sandwich.jpg  <-  Grilled cheese sandwich
+chicken-burger.jpg  <-  Chicken burger
+chicken-wrap.jpg  <-  Chicken wrap
+egg-roll-street-style.jpg  <-  Egg roll (street style)
+idli-podi-with-oil.jpg  <-  Idli podi with oil
+jalebi.jpg  <-  Jalebi
+rasgulla.jpg  <-  Rasgulla
+halwa-suji.jpg  <-  Halwa (suji)
+gajar-halwa.jpg  <-  Gajar halwa
+payasam-vermicelli.jpg  <-  Payasam (vermicelli)
+dark-chocolate-70.jpg  <-  Dark chocolate (70%)
+milk-chocolate.jpg  <-  Milk chocolate
+digestive-biscuit.jpg  <-  Digestive biscuit
+marie-biscuit.jpg  <-  Marie biscuit
+namkeen-bhujia.jpg  <-  Namkeen (bhujia)
+popcorn-air-popped.jpg  <-  Popcorn (air-popped)
+granola-bar.jpg  <-  Granola bar
+chai-milk-tea-with-sugar.jpg  <-  Chai (milk tea with sugar)
+masala-chai-sugar-free.jpg  <-  Masala chai, sugar-free
+cold-coffee-with-milk.jpg  <-  Cold coffee with milk
+cappuccino.jpg  <-  Cappuccino
+orange-juice-fresh.jpg  <-  Orange juice, fresh
+pomegranate-juice.jpg  <-  Pomegranate juice
+sweet-lime-juice-mosambi.jpg  <-  Sweet lime juice (mosambi)
+jaljeera.jpg  <-  Jaljeera
+thandai.jpg  <-  Thandai
+masala-soda.jpg  <-  Masala soda
+electrolyte-drink.jpg  <-  Electrolyte drink
+whey-protein-shake-with-milk.jpg  <-  Whey protein shake with milk
+beer.jpg  <-  Beer

@@ -1,0 +1,23 @@
+Workout plans: 17 pictures expected in this folder
+Shape: 4:3 landscape, 1000 x 750 px. JPG, PNG or WebP, ideally under 200 KB each.
+File name = the name below + .jpg (or .png / .webp). Copy names exactly.
+
+file name  <-  item
+
+full-body-starter.jpg  <-  Full body starter
+upper-and-lower-strength.jpg  <-  Upper and lower strength
+cardio-and-core-builder.jpg  <-  Cardio and core builder
+home-bodyweight-basics.jpg  <-  Home bodyweight basics
+dumbbell-full-body.jpg  <-  Dumbbell full body
+push-pull-legs.jpg  <-  Push pull legs
+barbell-strength-base.jpg  <-  Barbell strength base
+resistance-band-travel-plan.jpg  <-  Resistance band travel plan
+mobility-and-recovery.jpg  <-  Mobility and recovery
+fat-loss-conditioning.jpg  <-  Fat-loss conditioning
+walk-to-run-starter.jpg  <-  Walk to run starter
+core-strength-focus.jpg  <-  Core strength focus
+upper-lower-muscle-builder.jpg  <-  Upper lower muscle builder
+glute-and-leg-shaping-at-home.jpg  <-  Glute and leg shaping at home
+upper-body-at-home-with-bands.jpg  <-  Upper body at home with bands
+jump-rope-and-cardio-mix.jpg  <-  Jump rope and cardio mix
+desk-worker-reset.jpg  <-  Desk worker reset

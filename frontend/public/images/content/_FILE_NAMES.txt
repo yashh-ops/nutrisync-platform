@@ -1,0 +1,8 @@
+Banners (hero images): 2 pictures expected in this folder
+Shape: 16:9 wide, 1600 x 900 px (subject on the right, text sits on the left). JPG, PNG or WebP, ideally under 200 KB each.
+File name = the name below + .jpg (or .png / .webp). Copy names exactly.
+
+file name  <-  item
+
+hero-landing.jpg  <-  hero-landing
+hero-dashboard.jpg  <-  hero-dashboard

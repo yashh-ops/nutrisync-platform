@@ -1,0 +1,95 @@
+/* Editorial surfaces: the landing hero and the dashboard banner. Plain CSS (no Tailwind) because these two surfaces
+   are art-directed photography with masks, which is clearer to read and tune here than as long utility strings.
+   Colours are the brand tokens: deep #203B2C, forest #294634, cream #F5F4E9, sage #DDE5D8. */
+
+/* ---------- Landing hero: deep forest green, photograph on the right ---------- */
+.ed-hero { position: relative; isolation: isolate; overflow: hidden; background: #203B2C; color: #F5F4E9; }
+.ed-hero__photo { position: absolute; z-index: -1; right: 0; bottom: 9.5rem; width: 100%; height: 30%; }
+.ed-hero__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 62% 52%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 38%); mask-image: linear-gradient(to bottom, transparent 0, #000 38%); }
+/* Settles the photo into the page colour at the bottom edge so the facts row below it stays legible. */
+.ed-hero__photo::after { content: ''; position: absolute; inset: auto 0 0 0; height: 30%; background: linear-gradient(to top, #203B2C, rgba(32, 59, 44, 0)); }
+.ed-hero__inner { display: flex; min-height: 44rem; flex-direction: column; justify-content: space-between; }
+.ed-hero__nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.25rem; }
+.ed-hero__nav a:not(.ed-btn) { border-radius: 0.375rem; padding: 0.375rem 0.625rem; font-size: 0.875rem; font-weight: 500; color: rgba(245, 244, 233, 0.86); text-decoration: none; transition: color 150ms, background-color 150ms; }
+.ed-hero__nav a:not(.ed-btn):hover { color: #fff; background: rgba(245, 244, 233, 0.1); }
+.ed-hero__copy { max-width: 44rem; padding-block: 2.5rem 0; }
+.ed-hero__lede { margin: 0 0 0.875rem; font-size: 0.9375rem; color: rgba(245, 244, 233, 0.78); }
+.ed-hero h1 { margin: 0; font-family: Newsreader, Georgia, 'Times New Roman', serif; font-weight: 400; font-size: clamp(2.5rem, 8.6vw, 4.25rem); line-height: 1.04; letter-spacing: -0.02em; text-wrap: pretty; color: #F5F4E9; }
+.ed-hero__text { margin: 1.25rem 0 0; max-width: 30rem; font-size: 1.0625rem; line-height: 1.6; color: rgba(245, 244, 233, 0.84); }
+.ed-hero__cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+.ed-hero__cta .ed-btn { flex: 1 1 11rem; }
+.ed-btn { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 0.5rem; border-radius: 0.5rem; padding: 0 1.5rem; font-size: 0.9375rem; font-weight: 600; text-decoration: none; transition: background-color 150ms, color 150ms, border-color 150ms, transform 150ms; }
+.ed-btn:active { transform: scale(0.97); }
+.ed-btn--solid { background: #F5F4E9; color: #203B2C; }
+.ed-btn--solid:hover { background: #fff; }
+.ed-btn--line { border: 1px solid rgba(245, 244, 233, 0.45); color: #F5F4E9; }
+.ed-btn--line:hover { border-color: #F5F4E9; background: rgba(245, 244, 233, 0.08); }
+.ed-hero a:focus-visible, .ed-btn:focus-visible { outline: 2px solid #F5F4E9; outline-offset: 3px; box-shadow: none; }
+.ed-hero__facts { margin-top: 2.5rem !important; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1.5rem; margin: 0; padding: 1.5rem 0 1.75rem; border-top: 1px solid rgba(245, 244, 233, 0.22); list-style: none; }
+.ed-hero__facts a { display: block; color: inherit; text-decoration: none; }
+.ed-hero__facts strong { display: block; font-family: Newsreader, Georgia, serif; font-size: 1.875rem; font-weight: 400; line-height: 1; font-variant-numeric: tabular-nums; }
+.ed-hero__facts span { display: block; margin-top: 0.375rem; font-size: 0.8125rem; color: rgba(245, 244, 233, 0.72); }
+.ed-hero__facts a:hover span { color: #F5F4E9; }
+
+@media (min-width: 768px) {
+  .ed-hero__cta .ed-btn { flex: 0 0 auto; }
+  .ed-hero__inner { min-height: 40rem; }
+  .ed-hero__photo { inset: 0 0 0 auto; width: 50%; height: 100%; bottom: auto; }
+  .ed-hero__photo img { object-position: 100% 50%; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 40%); mask-image: linear-gradient(to right, transparent 0, #000 40%); }
+  .ed-hero__photo::after { inset: auto 0 0 0; height: 22%; }
+  .ed-hero__copy { padding-block: 4rem 0; }
+  .ed-hero__facts { grid-template-columns: repeat(4, max-content); gap: 1.5rem 3.5rem; }
+}
+
+/* ---------- Dashboard banner: bright studio photograph, text on the left ---------- */
+.ed-studio { position: relative; isolation: isolate; overflow: hidden; border: 1px solid #E3E3D3; border-radius: 0.75rem; background: #ECEEE1; }
+.ed-studio__photo { position: absolute; z-index: -1; right: 0; bottom: 0; width: 100%; height: 11rem; }
+.ed-studio__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 70% 60%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 40%); mask-image: linear-gradient(to bottom, transparent 0, #000 40%); }
+.ed-studio__body { max-width: 34rem; padding: 1.5rem 1.25rem 12.5rem; }
+.ed-studio h1 { margin: 0; font-family: Newsreader, Georgia, serif; font-size: 1.125rem; font-weight: 400; letter-spacing: 0; color: #202D24; }
+.ed-studio__date { margin: 0.125rem 0 0; font-size: 0.8125rem; color: #5F6659; }
+.ed-studio--streak .ed-studio__body { padding-top: 4.5rem; }
+.ed-studio h2 { margin: 0.5rem 0 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(2rem, 6.4vw, 3.25rem); line-height: 1.06; letter-spacing: -0.015em; color: #202D24; text-wrap: balance; }
+.ed-studio__text { margin: 0.75rem 0 0; max-width: 28rem; font-size: 1rem; line-height: 1.55; color: #3F473B; }
+.ed-studio__cta { display: inline-flex; min-height: 44px; align-items: center; gap: 0.5rem; margin-top: 1.25rem; border-radius: 0.5rem; background: #294634; padding: 0 1.25rem; font-size: 0.9375rem; font-weight: 600; color: #F5F4E9; text-decoration: none; transition: background-color 150ms, transform 150ms; }
+.ed-studio__cta:hover { background: #203B2C; }
+.ed-studio__cta:active { transform: scale(0.97); }
+.ed-studio__streak { position: absolute; top: 1rem; right: 1rem; display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 0.5rem; background: rgba(252, 252, 247, 0.94); padding: 0.5rem 0.75rem; font-size: 0.8125rem; color: #202D24; box-shadow: 0 1px 0 rgba(32, 59, 44, 0.06); text-decoration: none; }
+.ed-studio__streak strong { font-family: Newsreader, Georgia, serif; font-size: 1.25rem; font-weight: 500; line-height: 1; }
+@media (min-width: 768px) {
+  .ed-studio__photo { inset: 0 0 0 auto; width: 58%; height: 100%; }
+  .ed-studio__photo img { object-position: 60% 62%; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 42%); mask-image: linear-gradient(to right, transparent 0, #000 42%); }
+  .ed-studio__body { padding: 2.25rem 2.5rem 2.5rem; }
+  .ed-studio--streak .ed-studio__body { padding-top: 2.25rem; }
+}
+
+/* ---------- Dark water card: the glass photograph sits on the right ---------- */
+.ed-water { position: relative; isolation: isolate; overflow: hidden; border-radius: 0.75rem; background: #203B2C; color: #F5F4E9; }
+.ed-water__photo { position: absolute; z-index: -1; right: 0; bottom: 0; width: 46%; height: 100%; }
+.ed-water__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 55%); mask-image: linear-gradient(to right, transparent 0, #000 55%); }
+
+html { scroll-behavior: smooth; }
+
+/* ---------- Page banners (workouts, recipes, profile, foods): one photograph, text on the left ---------- */
+.ed-page { position: relative; isolation: isolate; overflow: hidden; border-radius: 0.75rem; }
+.ed-page--light { border: 1px solid #E3E3D3; background: #ECEEE1; color: #202D24; }
+.ed-page--deep { background: #203B2C; color: #F5F4E9; }
+.ed-page__photo { position: absolute; z-index: -1; right: 0; bottom: 0; width: 100%; height: 10rem; }
+.ed-page__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--ed-pos, 50% 40%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 40%); mask-image: linear-gradient(to bottom, transparent 0, #000 40%); }
+.ed-page__body { max-width: 34rem; padding: 1.5rem 1.25rem 11rem; }
+.ed-page__body > .ed-page__extra { position: relative; }
+.ed-page__eyebrow { margin: 0 0 0.5rem; font-size: 0.875rem; font-weight: 500; opacity: 0.8; }
+.ed-page h1 { margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(2rem, 6.6vw, 3.25rem); line-height: 1.06; letter-spacing: -0.015em; text-wrap: pretty; }
+.ed-page__text { margin: 0.75rem 0 0; max-width: 28rem; font-size: 1rem; line-height: 1.55; opacity: 0.86; }
+.ed-page__extra { margin-top: 1.25rem; }
+@media (min-width: 768px) {
+  .ed-page__photo { inset: 0 0 0 auto; width: 46%; height: 100%; }
+  .ed-page__photo img { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 42%); mask-image: linear-gradient(to right, transparent 0, #000 42%); }
+  .ed-page__body { padding: 2.25rem 2.5rem 2.5rem; }
+}
+.ed-page--deep .ed-page__photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, #203B2C 0, rgba(32, 59, 44, 0) 45%); }
+@media (max-width: 767px) { .ed-page--deep .ed-page__photo::after { background: linear-gradient(to bottom, #203B2C 0, rgba(32, 59, 44, 0) 55%); } }
