@@ -1,0 +1,12 @@
+Meal plan templates: 6 pictures expected in this folder
+Shape: 4:3 landscape, 1000 x 750 px. JPG, PNG or WebP, ideally under 200 KB each.
+File name = the name below + .jpg (or .png / .webp). Copy names exactly.
+
+file name  <-  item
+
+balanced-vegetarian-week.jpg  <-  Balanced vegetarian week
+high-protein-vegetarian-week.jpg  <-  High-protein vegetarian week
+lean-non-vegetarian-week.jpg  <-  Lean non-vegetarian week
+plant-based-week.jpg  <-  Plant-based week
+light-everyday-indian-week.jpg  <-  Light everyday Indian week
+muscle-gain-week.jpg  <-  Muscle gain week

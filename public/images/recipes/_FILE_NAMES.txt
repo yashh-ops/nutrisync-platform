@@ -1,0 +1,70 @@
+Recipes: 64 pictures expected in this folder
+Shape: 4:3 landscape, 1000 x 750 px. JPG, PNG or WebP, ideally under 200 KB each.
+File name = the name below + .jpg (or .png / .webp). Copy names exactly.
+
+file name  <-  item
+
+vegetable-poha-with-peanuts.jpg  <-  Vegetable poha with peanuts
+dal-and-rice.jpg  <-  Dal and rice
+paneer-roti-plate.jpg  <-  Paneer roti plate
+idli-with-sambar.jpg  <-  Idli with sambar
+oats-and-banana-bowl.jpg  <-  Oats and banana bowl
+chicken-rice-bowl.jpg  <-  Chicken rice bowl
+egg-and-avocado-toast.jpg  <-  Egg and avocado toast
+moong-dal-chilla.jpg  <-  Moong dal chilla
+vegetable-oats-upma.jpg  <-  Vegetable oats upma
+besan-omelette.jpg  <-  Besan omelette
+masala-dosa-with-sambar.jpg  <-  Masala dosa with sambar
+ragi-porridge-with-banana.jpg  <-  Ragi porridge with banana
+greek-yogurt-berry-bowl.jpg  <-  Greek yogurt berry bowl
+paneer-paratha-with-curd.jpg  <-  Paneer paratha with curd
+egg-bhurji-with-toast.jpg  <-  Egg bhurji with toast
+peanut-butter-banana-toast.jpg  <-  Peanut butter banana toast
+rajma-with-jeera-rice.jpg  <-  Rajma with jeera rice
+palak-paneer-with-roti.jpg  <-  Palak paneer with roti
+chole-with-brown-rice.jpg  <-  Chole with brown rice
+dal-tadka-with-jowar-roti.jpg  <-  Dal tadka with jowar roti
+vegetable-khichdi-with-curd.jpg  <-  Vegetable khichdi with curd
+tofu-bhurji-wrap.jpg  <-  Tofu bhurji wrap
+soya-chunk-curry-with-rice.jpg  <-  Soya chunk curry with rice
+mixed-vegetable-pulao-with-raita.jpg  <-  Mixed vegetable pulao with raita
+quinoa-vegetable-bowl.jpg  <-  Quinoa vegetable bowl
+pasta-with-vegetables.jpg  <-  Pasta with vegetables
+lentil-and-vegetable-soup.jpg  <-  Lentil and vegetable soup
+chicken-tikka-salad-bowl.jpg  <-  Chicken tikka salad bowl
+chicken-curry-with-rice.jpg  <-  Chicken curry with rice
+egg-curry-with-roti.jpg  <-  Egg curry with roti
+fish-curry-with-brown-rice.jpg  <-  Fish curry with brown rice
+grilled-salmon-with-sweet-potato.jpg  <-  Grilled salmon with sweet potato
+prawn-stir-fry-with-vegetables.jpg  <-  Prawn stir-fry with vegetables
+tandoori-chicken-with-salad.jpg  <-  Tandoori chicken with salad
+chicken-and-vegetable-soup.jpg  <-  Chicken and vegetable soup
+roasted-chana-and-peanut-mix.jpg  <-  Roasted chana and peanut mix
+fruit-and-nut-plate.jpg  <-  Fruit and nut plate
+sprouts-chaat.jpg  <-  Sprouts chaat
+makhana-roast.jpg  <-  Makhana roast
+banana-protein-shake.jpg  <-  Banana protein shake
+hummus-and-vegetable-sticks.jpg  <-  Hummus and vegetable sticks
+pesarattu-with-coconut-chutney.jpg  <-  Pesarattu with coconut chutney
+rava-upma-with-vegetables.jpg  <-  Rava upma with vegetables
+sabudana-khichdi-with-curd.jpg  <-  Sabudana khichdi with curd
+poached-egg-on-multigrain-toast.jpg  <-  Poached egg on multigrain toast
+oats-porridge-with-dried-fruit.jpg  <-  Oats porridge with dried fruit
+sprouts-and-paneer-salad.jpg  <-  Sprouts and paneer salad
+lobia-curry-with-rice.jpg  <-  Lobia curry with rice
+matar-paneer-with-roti.jpg  <-  Matar paneer with roti
+kadhi-with-rice.jpg  <-  Kadhi with rice
+bisi-bele-bath-with-raita.jpg  <-  Bisi bele bath with raita
+chicken-keema-with-roti.jpg  <-  Chicken keema with roti
+grilled-chicken-with-quinoa.jpg  <-  Grilled chicken with quinoa
+tuna-salad-bowl.jpg  <-  Tuna salad bowl
+chicken-wrap-with-salad.jpg  <-  Chicken wrap with salad
+edamame-and-tofu-bowl.jpg  <-  Edamame and tofu bowl
+baked-beans-on-toast.jpg  <-  Baked beans on toast
+whole-wheat-pasta-with-vegetables.jpg  <-  Whole wheat pasta with vegetables
+dal-khichdi-with-ghee.jpg  <-  Dal khichdi with ghee
+roasted-chana-and-jaggery-snack.jpg  <-  Roasted chana and jaggery snack
+peanut-chaat.jpg  <-  Peanut chaat
+yogurt-with-fruit-and-nuts.jpg  <-  Yogurt with fruit and nuts
+whey-shake-with-banana.jpg  <-  Whey shake with banana
+idli-with-coconut-chutney.jpg  <-  Idli with coconut chutney
