@@ -93,3 +93,9 @@ html { scroll-behavior: smooth; }
 }
 .ed-page--deep .ed-page__photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, #203B2C 0, rgba(32, 59, 44, 0) 45%); }
 @media (max-width: 767px) { .ed-page--deep .ed-page__photo::after { background: linear-gradient(to bottom, #203B2C 0, rgba(32, 59, 44, 0) 55%); } }
+
+/* ---------- Sign in and register: deep-green panel with the photograph rising from the bottom ---------- */
+.ed-auth { position: relative; isolation: isolate; overflow: hidden; background: #203B2C; color: #F5F4E9; }
+.ed-auth__photo { position: absolute; z-index: -1; inset: auto 0 0 0; height: 64%; }
+.ed-auth__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 78% 60%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 45%); mask-image: linear-gradient(to bottom, transparent 0, #000 45%); }

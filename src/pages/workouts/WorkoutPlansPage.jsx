@@ -10,7 +10,7 @@ import { Pagination } from '../../components/ui/Pagination.jsx';
 import { Select } from '../../components/ui/Select.jsx';
 import { Skeleton } from '../../components/ui/Skeleton.jsx';
 import { DIFFICULTY_LABELS, GOAL_LABELS, toOptions } from '../../constants/workoutOptions.js';
-import { UI_IMAGES, workoutGoalImage } from '../../constants/uiImages.js';
+import { UI_IMAGES } from '../../constants/uiImages.js';
 import { useAsync } from '../../hooks/useAsync.js';
 import { useAuth } from '../../hooks/useAuth.js';
 import { useStartWorkout } from '../../hooks/useStartWorkout.js';
@@ -31,7 +31,7 @@ function PlanCard({ plan, signedIn }) {
   return (
     <Card as="li" className="animate-rise list-none overflow-hidden p-0">
       <Link to={`/workouts/${plan.id}`} className="group block transition-colors hover:bg-brand-50">
-        <Thumb src={plan.image} kind="workout-plans" slug={plan.slug} fallback={workoutGoalImage(plan.goal)} />
+        <Thumb src={plan.image} kind="workout-plans" slug={plan.slug} />
         <div className="p-3 sm:p-4">
         <p className="text-xs text-muted">{DIFFICULTY_LABELS[plan.difficulty]} · {GOAL_LABELS[plan.goal]}</p>
         <h2 className="mt-1 font-display text-xl font-normal leading-snug text-ink">{plan.name}</h2>

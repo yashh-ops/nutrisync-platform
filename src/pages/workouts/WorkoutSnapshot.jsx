@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { Button, ButtonLink } from '../../components/ui/Button.jsx';
 import { Card } from '../../components/ui/Card.jsx';
 import { Skeleton } from '../../components/ui/Skeleton.jsx';
-import { UI_IMAGES } from '../../constants/uiImages.js';
 import { useAsync } from '../../hooks/useAsync.js';
 import { useAuth } from '../../hooks/useAuth.js';
 import { getWorkoutSummary, listSessions } from '../../services/workoutLogService.js';
@@ -20,9 +19,8 @@ export default function WorkoutSnapshot() {
   const sets = data?.days.reduce((n, d) => n + d.setsCompleted, 0) ?? 0;
 
   return (
-    <Card as="section" aria-labelledby="workouts-heading" className="flex h-full flex-col overflow-hidden p-0">
-      <img src={UI_IMAGES.dumbbells} alt="" loading="lazy" decoding="async" className="h-28 w-full object-cover object-[50%_60%]" />
-      <div className="flex flex-1 flex-col p-5">
+    <Card as="section" aria-labelledby="workouts-heading" className="flex h-full flex-col">
+      <div className="flex flex-1 flex-col">
         <div className="flex items-baseline justify-between gap-3">
           <h2 id="workouts-heading" className="font-display text-2xl font-normal text-ink">Your workouts</h2>
           <Link to="/workout-history" className="text-sm font-medium text-brand-700 underline underline-offset-2">History</Link>

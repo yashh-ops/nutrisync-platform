@@ -13,7 +13,7 @@ export default function PublicLayout() {
   return (
     <div className="min-h-screen">
       <header className="border-b border-line bg-card">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
           <Link to="/" aria-label="NutriSync home"><Logo /></Link>
           <nav aria-label="Main" className="flex items-center gap-1 sm:gap-2">
             <NavLink to="/foods" className={({ isActive }) => `hidden rounded-md px-3 py-1.5 text-sm font-medium md:inline-block ${isActive ? 'bg-brand-100 text-brand-800' : 'text-muted hover:bg-brand-50'}`}>
@@ -30,7 +30,7 @@ export default function PublicLayout() {
           </nav>
         </div>
       </header>
-      <main className="mx-auto max-w-5xl px-4 py-6 pb-24 md:py-8 md:pb-8">
+      <main className="mx-auto max-w-6xl px-4 py-6 pb-24 md:py-8 md:pb-8">
         {browsingClosed ? (
           <div className="mx-auto max-w-md py-16 text-center">
             <h1 className="text-xl font-medium text-ink">Sign in to browse</h1>

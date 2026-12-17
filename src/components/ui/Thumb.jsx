@@ -7,12 +7,10 @@ import { useImageUrl } from '../../utils/images.js';
 //
 // Where the picture comes from (see utils/images.js): the uploaded (Cloudinary) picture in `src` first, then the local
 // file public/images/<kind>/<slug>.jpg, then nothing. Pass `kind` and `slug` so the local file can be found.
-// `fallback` is a picture that ships with the app (for example the photograph for a whole food category). It is shown
-// only when the item has neither an uploaded nor a local picture of its own.
-export function Thumb({ src, kind, slug, slugs, width = 640, ratio = 'aspect-[4/3]', className = '', eager = false, fallback = null }) {
+export function Thumb({ src, kind, slug, slugs, width = 640, ratio = 'aspect-[4/3]', className = '', eager = false }) {
   const { url: own, onError } = useImageUrl({ src, kind, slug, slugs, width });
   const [loadedUrl, setLoadedUrl] = useState(null);
-  const url = own ?? fallback;
+  const url = own;
   if (!url) return null;
   const loaded = loadedUrl === url;
   return (

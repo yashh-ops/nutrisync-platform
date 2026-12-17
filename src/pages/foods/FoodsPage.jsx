@@ -19,27 +19,16 @@ import { localDateKey, isDateKey, formatDayLabel } from '../../utils/dates.js';
 import { defaultPortion, logFood, portionLabel, previewNutrition } from '../../utils/logFood.jsx';
 import { MealPicker } from '../../components/food/MealPicker.jsx';
 import DaySummary, { DayLine } from '../../components/food/DaySummary.jsx';
-import { foodCategoryImage } from '../../constants/uiImages.js';
 import MealTray from '../../components/food/MealTray.jsx';
 import QuickAddSheet from '../../components/food/QuickAddSheet.jsx';
 import RecentFoods from '../../components/food/RecentFoods.jsx';
 
-// The category's slug, from the API or worked out from its name the same way the server does (so "Grains & Breads"
-// becomes grains-breads). Used to pick the category photograph.
-const categorySlug = (category) => category?.slug ?? String(category?.name ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-
-// One tile in the category strip: a photograph with the name under it. Categories with no matching photograph show
-// their name on a plain panel instead of a wrong picture.
-function CategoryTile({ category, active, onPick }) {
-  const photo = foodCategoryImage(category.slug);
+// One category in the sideways-scrolling strip.
+function CategoryChip({ category, active, onPick }) {
   return (
-    <button type="button" aria-pressed={active} onClick={() => onPick(category.slug)} className="group w-24 shrink-0 text-left sm:w-28">
-      <span className={`block aspect-[4/3] overflow-hidden rounded-lg bg-brand-100 ring-2 ring-offset-2 ring-offset-cream transition-shadow ${active ? 'ring-brand-700' : 'ring-transparent group-hover:ring-brand-200'}`}>
-        {photo
-          ? <img src={photo} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
-          : <span className="flex h-full items-center justify-center px-2 text-center text-xs font-medium text-brand-900">{category.slug ? category.name : 'All'}</span>}
-      </span>
-      <span className={`mt-1.5 block truncate text-xs ${active ? 'font-semibold text-ink' : 'text-muted'}`}>{category.slug ? category.name : 'All foods'}{category.foodCount !== undefined && <span className="text-muted"> {category.foodCount}</span>}</span>
+    <button type="button" aria-pressed={active} onClick={() => onPick(category.slug)}
+      className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-full border px-4 text-sm font-medium transition-colors ${active ? 'border-brand-700 bg-brand-700 text-white' : 'border-line bg-card text-ink hover:bg-brand-50'}`}>
+      {category.slug ? category.name : 'All foods'}
     </button>
   );
 }
@@ -51,7 +40,7 @@ function FoodCard({ food, carry, signedIn, adding, onOpen, onQuickAdd }) {
   const portion = defaultPortion(food);
   const body = (
     <>
-      <Thumb src={food.image} kind="foods" slug={food.slug} fallback={foodCategoryImage(categorySlug(food.category))} />
+      <Thumb src={food.image} kind="foods" slug={food.slug} />
       <div className="p-3 pr-16 sm:p-4 sm:pr-16">
         <p className="text-xs text-muted">{food.category?.name} · <span className="capitalize">{food.cuisine}</span></p>
         <h2 className="mt-1 text-base font-semibold text-ink">{food.name}</h2>
@@ -185,9 +174,9 @@ export default function FoodsPage() {
       </div>
 
       <div className="mt-5" role="group" aria-label="Categories">
-        <div className="-mx-4 flex gap-3 overflow-x-auto px-4 py-1.5 scrollbar-none sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-1">
+        <div className="-mx-4 flex gap-2 overflow-x-auto px-4 py-1 scrollbar-none sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
           {[{ id: '', slug: '', name: 'All' }, ...(categories.data ?? [])].map((c) => (
-            <CategoryTile key={c.id || 'all'} category={c} active={category === c.slug} onPick={(slug) => setParam('category', slug)} />
+            <CategoryChip key={c.id || 'all'} category={c} active={category === c.slug} onPick={(slug) => setParam('category', slug)} />
           ))}
         </div>
         {categories.error && <p className="mt-2 text-xs text-danger">Could not load categories.</p>}
