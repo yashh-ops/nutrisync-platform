@@ -62,11 +62,11 @@ function AddedToast({ t, name, mealType, calories, entryId }) {
 }
 
 // Adds one entry and shows the confirmation. Returns the saved entry, or null if it failed (the error is already shown).
-async function save({ foodId, name, mealType, date, portion, calories }) {
+async function save({ foodId, name, mealType, date, portion, calories, quiet = false }) {
   try {
     const entry = await addEntry({ date, mealType, foodId, ...portionBody(portion) });
     bumpFoodLog();
-    toast.custom((t) => <AddedToast t={t} name={name} mealType={mealType} calories={entry.nutrition?.calories ?? calories} entryId={entry.id} />, { duration: 5000 });
+    if (!quiet) toast.custom((t) => <AddedToast t={t} name={name} mealType={mealType} calories={entry.nutrition?.calories ?? calories} entryId={entry.id} />, { duration: 5000 });
     return entry;
   } catch (error) {
     toast.error(error.message);
@@ -75,9 +75,9 @@ async function save({ foodId, name, mealType, date, portion, calories }) {
 }
 
 // From a food card or the quick-add sheet.
-export const logFood = ({ food, mealType, date, portion = defaultPortion(food) }) =>
-  save({ foodId: food.id, name: food.name, mealType, date, portion, calories: previewNutrition(food, portion).calories });
+export const logFood = ({ food, mealType, date, portion = defaultPortion(food), quiet = false }) =>
+  save({ foodId: food.id, name: food.name, mealType, date, portion, calories: previewNutrition(food, portion).calories, quiet });
 
 // From the "log again" list: same food, same portion as last time, into the chosen meal.
-export const logRecent = ({ item, mealType, date }) =>
-  save({ foodId: item.foodId, name: item.name, mealType, date, calories: item.calories, portion: item.servingId ? { servingId: item.servingId, count: item.count } : { quantity: item.quantity } });
+export const logRecent = ({ item, mealType, date, quiet = false }) =>
+  save({ foodId: item.foodId, name: item.name, mealType, date, quiet, calories: item.calories, portion: item.servingId ? { servingId: item.servingId, count: item.count } : { quantity: item.quantity } });

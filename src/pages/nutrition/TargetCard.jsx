@@ -49,7 +49,7 @@ function ManualForm({ initial, onSaved, onCancel }) {
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-4 space-y-4 rounded-xl border border-line p-4">
       <p className="text-sm text-muted">Enter the numbers you want to aim for. They will not change when you edit your profile.</p>
       {errors.root?.server && <p role="alert" className="rounded-xl bg-danger-soft px-4 py-3 text-sm text-danger-dark">{errors.root.server.message}</p>}
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Input label="Calories (kcal)" type="number" inputMode="numeric" error={errors.calories?.message} {...register('calories')} />
         <Input label="Protein (g)" type="number" inputMode="numeric" error={errors.proteinG?.message} {...register('proteinG')} />
         <Input label="Carbs (g)" type="number" inputMode="numeric" error={errors.carbsG?.message} {...register('carbsG')} />

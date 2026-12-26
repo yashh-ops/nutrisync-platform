@@ -44,7 +44,7 @@ export default function ProfileSummary({ user }) {
           <div key={term}><dt className="text-xs text-cream/75">{term}</dt><dd className="mt-0.5 font-display text-2xl font-normal leading-tight tabular text-cream">{value}</dd></div>
         ))}
       </dl>
-      <dl className="mt-5 grid max-w-xl gap-x-6 gap-y-3 border-t border-cream/20 pt-4 sm:grid-cols-2">
+      <dl className="mt-5 grid grid-cols-1 max-w-xl gap-x-6 gap-y-3 border-t border-cream/20 pt-4 sm:grid-cols-2">
         {plan.map(([term, value]) => (
           <div key={term}><dt className="text-xs text-cream/75">{term}</dt><dd className="text-sm font-medium text-cream">{value}</dd></div>
         ))}

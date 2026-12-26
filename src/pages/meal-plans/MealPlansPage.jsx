@@ -59,7 +59,7 @@ export default function MealPlansPage() {
 
       <Card as="section" aria-labelledby="new-plan-title">
         <h2 id="new-plan-title" className="text-xl font-medium text-ink">New plan</h2>
-        <form onSubmit={create} noValidate className="mt-4 grid gap-3 sm:grid-cols-[1fr_12rem_auto] sm:items-start">
+        <form onSubmit={create} noValidate className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-[1fr_12rem_auto] sm:items-start">
           <Input label="Name" value={name} onChange={(e) => setName(e.target.value)} error={problem.name} placeholder="Week of 9 March" />
           <Input label="Starts on" type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} error={problem.startDate} hint="Covers seven days." />
           <Button type="submit" className="sm:mt-7" loading={creating}>Create plan</Button>

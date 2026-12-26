@@ -9,7 +9,9 @@ import { Card } from '../../components/ui/Card.jsx';
 import { EmptyState } from '../../components/ui/EmptyState.jsx';
 import { Pagination } from '../../components/ui/Pagination.jsx';
 import { Skeleton } from '../../components/ui/Skeleton.jsx';
-import { CUISINE_FILTERS } from '../../constants/foodOptions.js';
+import DietChips from '../../components/food/DietChips.jsx';
+import { RECIPE_CUISINE_FILTERS, cuisineLabel } from '../../constants/foodOptions.js';
+import { dietQuery, resolveDiet } from '../../utils/diet.js';
 import { MEAL_LABELS, MEAL_ORDER } from '../../constants/meals.js';
 import { UI_IMAGES } from '../../constants/uiImages.js';
 import { useAsync } from '../../hooks/useAsync.js';
@@ -39,7 +41,7 @@ function RecipeCard({ recipe, carry, slot, adding, onQuickAdd }) {
       <Link to={`/recipes/${recipe.id}${carry}`} className="group block transition-colors hover:bg-brand-50">
         <Thumb src={recipe.image} kind="recipes" slug={recipe.slug} />
         <div className={`p-3 sm:p-4 ${slot ? 'pr-16 sm:pr-16' : ''}`}>
-        <p className="text-xs text-muted">{recipe.mealTypes.map((m) => MEAL_LABELS[m]).join(' · ')} · <span className="capitalize">{recipe.cuisine}</span></p>
+        <p className="text-xs text-muted">{recipe.mealTypes.map((m) => MEAL_LABELS[m]).join(' · ')} · {cuisineLabel(recipe.cuisine)}</p>
         <h2 className="mt-1 font-display text-xl font-normal leading-snug text-ink">{recipe.name}</h2>
         {recipe.description && <p className="mt-1 line-clamp-2 text-sm text-muted">{recipe.description}</p>}
         {badges.length > 0 && <ul className="mt-2.5 flex flex-wrap gap-1.5" aria-label="Highlights">{badges.map((b) => <li key={b} className="rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-medium text-brand-800">{b}</li>)}</ul>}
@@ -68,7 +70,6 @@ export default function RecipesPage() {
   const mealType = MEAL_ORDER.includes(params.get('mealType')) ? params.get('mealType') : '';
   const cuisine = params.get('cuisine') ?? '';
   const page = Math.max(1, Number(params.get('page')) || 1);
-  const mine = params.get('mine') === '1';
 
   // When opened from a meal plan ("Add recipe"), remember where the recipe should go.
   const planId = params.get('plan') ?? '';
@@ -93,8 +94,11 @@ export default function RecipesPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debounced]);
 
-  const myDiets = (user?.profile?.dietaryPreferences ?? []).filter((d) => d !== 'non_vegetarian');
-  const diet = mine && myDiets.length > 0 ? myDiets.join(',') : '';
+  // Opens on the saved diet from the profile (if any); the Veg / Non-veg / Egg / Vegan chips change it.
+  const dietParam = params.get('diet') ?? '';
+  const resolved = resolveDiet(user, dietParam);
+  const diet = dietQuery(user, resolved);
+  const chooseDiet = (v) => setParam('diet', v || (resolved.fromProfile || dietParam ? 'all' : ''));
 
   const slot = Boolean(user && planId && params.get('date') && MEAL_ORDER.includes(params.get('meal')));
   const [addingId, setAddingId] = useState('');
@@ -114,7 +118,7 @@ export default function RecipesPage() {
     () => listRecipes({ q: q || undefined, mealType: mealType || undefined, cuisine: cuisine || undefined, diet: diet || undefined, page, limit: 12 }),
     [q, mealType, cuisine, diet, page]
   );
-  const hasFilters = Boolean(q || mealType || cuisine || mine);
+  const hasFilters = Boolean(q || mealType || cuisine || dietParam);
 
   function clearFilters() {
     setSearch('');
@@ -139,8 +143,10 @@ export default function RecipesPage() {
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Cuisine">
-        {CUISINE_FILTERS.map(({ value, label }) => {
+      <DietChips value={resolved.diet} onChange={chooseDiet} fromProfile={resolved.fromProfile} noun="recipes" className="mt-4" />
+
+      <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 py-0.5 scrollbar-none sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Cuisine">
+        {RECIPE_CUISINE_FILTERS.map(({ value, label }) => {
           const active = cuisine === value;
           return (
             <button key={value || 'all'} type="button" aria-pressed={active} onClick={() => setParam('cuisine', value)}
@@ -160,13 +166,6 @@ export default function RecipesPage() {
           );
         })}
       </div>
-
-      {user && myDiets.length > 0 && (
-        <label className="mt-4 flex items-center gap-2 text-sm text-ink">
-          <input type="checkbox" checked={mine} onChange={(e) => setParam('mine', e.target.checked ? '1' : '')} className="h-4 w-4 rounded border-line accent-brand-700" />
-          Only show recipes that match my diet ({myDiets.map((d) => d.replace('_', ' ')).join(', ')})
-        </label>
-      )}
 
       {data?.items.some((r) => r.isSample) && (
         <p className="mt-4 rounded-xl bg-brand-50 px-4 py-3 text-sm text-brand-800">

@@ -9,7 +9,7 @@ import { EmptyState } from '../../components/ui/EmptyState.jsx';
 import { Input } from '../../components/ui/Input.jsx';
 import { Select } from '../../components/ui/Select.jsx';
 import { Skeleton } from '../../components/ui/Skeleton.jsx';
-import { DIET_LABELS } from '../../constants/foodOptions.js';
+import { DIET_LABELS, cuisineLabel } from '../../constants/foodOptions.js';
 import { MEAL_LABELS, MEAL_ORDER } from '../../constants/meals.js';
 import { useAsync } from '../../hooks/useAsync.js';
 import { useAuth } from '../../hooks/useAuth.js';
@@ -79,7 +79,7 @@ function AddToPlan({ recipe }) {
       )}
       {plan && (
         <div className="mt-4 space-y-4">
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Select label="Plan" value={plan.id} onChange={(e) => setPlanId(e.target.value)} options={list.map((p) => ({ value: p.id, label: p.name }))} />
             <Select label="Day" value={chosenDate} onChange={(e) => setDate(e.target.value)} options={dates.map((d) => ({ value: d, label: formatDayLabel(d) }))} />
             <Select label="Meal" value={mealType} onChange={(e) => setMealType(e.target.value)} options={MEAL_ORDER.map((m) => ({ value: m, label: MEAL_LABELS[m] }))} />
@@ -127,7 +127,7 @@ export default function RecipeDetailPage() {
         <div className="mt-4 space-y-6">
           <div>
             <Thumb src={recipe.image} kind="recipes" slug={recipe.slug} width={1200} ratio="aspect-[16/9]" eager className="mb-5 max-h-80 w-full rounded-xl" />
-            <p className="text-xs text-muted">{recipe.mealTypes.map((m) => MEAL_LABELS[m]).join(' · ')} · <span className="capitalize">{recipe.cuisine}</span></p>
+            <p className="text-xs text-muted">{recipe.mealTypes.map((m) => MEAL_LABELS[m]).join(' · ')} · {cuisineLabel(recipe.cuisine)}</p>
             <h1 className="mt-1 text-2xl font-medium text-ink">{recipe.name}</h1>
             {recipe.description && <p className="mt-3 text-sm text-ink">{recipe.description}</p>}
             <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">

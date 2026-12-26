@@ -75,11 +75,11 @@ export default function ProgressPage() {
 
       {data && (
         <>
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <div className="space-y-6">
           <Card as="section" aria-labelledby="nut-title">
             <h2 id="nut-title" className="text-xl font-medium text-ink">Food</h2>
-            <dl className="mt-3 grid gap-3 sm:grid-cols-3">
+            <dl className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
               <Stat label="Days with food logged" value={`${data.nutrition.daysLogged} of ${data.daysElapsed}`} note={so(data).trim() && 'days so far'} />
               <Stat label="Average calories" value={data.nutrition.avgCalories === null ? '-' : `${data.nutrition.avgCalories.toLocaleString()} kcal`} note="on days you logged" />
               <Stat label="Calorie target" value={data.nutrition.targetCalories === null ? 'Not set' : `${data.nutrition.targetCalories.toLocaleString()} kcal`} />
@@ -96,7 +96,7 @@ export default function ProgressPage() {
             <div className="space-y-6">
           <Card as="section" aria-labelledby="water-title">
             <h2 id="water-title" className="text-xl font-medium text-ink">Water</h2>
-            <dl className="mt-3 grid gap-3 sm:grid-cols-3">
+            <dl className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
               <Stat label="Days with water logged" value={`${data.hydration.daysLogged} of ${data.daysElapsed}`} />
               <Stat label="Days at your target" value={String(data.hydration.daysTargetMet)} />
               <Stat label="Average" value={data.hydration.avgMl === null ? '-' : formatVolume(data.hydration.avgMl, volume)} note="on days you logged" />
@@ -111,11 +111,11 @@ export default function ProgressPage() {
           </ChartFrame>
             </div>
           </div>
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <Card as="section" aria-labelledby="train-title">
             <h2 id="train-title" className="text-xl font-medium text-ink">Workouts</h2>
             {data.workouts.sessions === 0 ? <p className="mt-3 text-sm text-muted">No completed workouts in this period.</p> : (
-              <dl className="mt-3 grid gap-3 sm:grid-cols-4">
+              <dl className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-4">
                 <Stat label="Workouts" value={String(data.workouts.sessions)} note={`on ${data.workouts.daysTrained} ${data.workouts.daysTrained === 1 ? 'day' : 'days'}`} />
                 <Stat label="Sets" value={String(data.workouts.sets)} />
                 <Stat label="Weight lifted" value={data.workouts.volumeKg > 0 ? formatWeight(data.workouts.volumeKg, prefs.weightUnit) : '-'} />

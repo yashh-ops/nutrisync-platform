@@ -9,7 +9,7 @@ import { logRecent } from '../../utils/logFood.jsx';
 
 // "Log again": the foods this person ate lately, with the portion they used last time. One tap adds the same thing to
 // the chosen meal. Shows nothing until there is something real to show (a new account has no history).
-export default function RecentFoods({ mealType, date, title = 'Log again', className = '' }) {
+export default function RecentFoods({ mealType, date, title = 'Log again', className = '', onAdded }) {
   const version = useFoodLogVersion();
   const { data } = useAsync(() => getRecent(10), [version]);
   const [busy, setBusy] = useState('');
@@ -17,7 +17,8 @@ export default function RecentFoods({ mealType, date, title = 'Log again', class
 
   async function add(item) {
     setBusy(item.foodId);
-    await logRecent({ item, mealType, date });
+    const entry = await logRecent({ item, mealType, date, quiet: Boolean(onAdded) });
+    if (entry && onAdded) onAdded({ entry, name: item.name, calories: item.calories, mealType });
     setBusy('');
   }
 

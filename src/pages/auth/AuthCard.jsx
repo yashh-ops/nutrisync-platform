@@ -10,7 +10,7 @@ export default function AuthCard({ title, subtitle, footerText, footerLink, foot
   const { content } = usePublicContent();
   const { url: picture, onError } = useImageUrl({ src: content?.hero?.landing?.image, kind: 'content', slug: 'hero-landing', width: 1400 });
   return (
-    <main className="grid min-h-screen lg:grid-cols-[1.05fr_1fr]">
+    <main className="grid grid-cols-1 min-h-screen lg:grid-cols-[1.05fr_1fr]">
       <aside className="ed-auth hidden p-12 lg:flex lg:flex-col lg:justify-between">
         <div className="ed-auth__photo" aria-hidden="true"><img src={picture ?? UI_IMAGES.heroDumbbell} alt="" onError={picture ? onError : undefined} /></div>
         <Link to="/" aria-label="NutriSync home"><Logo tone="light" /></Link>

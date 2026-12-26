@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Button, ButtonLink } from '../../components/ui/Button.jsx';
+import { Button } from '../../components/ui/Button.jsx';
+import { openQuickAdd } from '../../hooks/useQuickAdd.js';
 import { Card } from '../../components/ui/Card.jsx';
 import { Skeleton } from '../../components/ui/Skeleton.jsx';
 import { useAsync } from '../../hooks/useAsync.js';
@@ -38,7 +39,7 @@ export default function WorkoutSnapshot() {
             {sessions > 0
               ? <p className="mt-3 font-display text-3xl font-normal tabular text-ink">{sessions} <span className="font-sans text-sm text-muted">{sessions === 1 ? 'workout' : 'workouts'} · {sets} {sets === 1 ? 'set' : 'sets'} in the last 7 days</span></p>
               : <p className="mt-3 text-sm text-muted">No workouts logged in the last 7 days.</p>}
-            {!data.open && <div className="mt-auto pt-4"><ButtonLink to="/workouts" size="sm">Start workout</ButtonLink></div>}
+            {!data.open && <div className="mt-auto pt-4"><Button size="sm" onClick={() => openQuickAdd()}>Start workout</Button></div>}
           </>
         )}
       </div>

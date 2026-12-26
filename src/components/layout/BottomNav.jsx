@@ -1,15 +1,14 @@
 import { Plus } from 'lucide-react';
-import { useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { NAV_ITEMS } from '../../constants/navigation.js';
 import { FloatingBar, barLink } from './FloatingBar.jsx';
-import QuickActions from './QuickActions.jsx';
+import { openQuickAdd, useQuickAdd } from '../../hooks/useQuickAdd.js';
 
 // Slim floating bar (see FloatingBar): Home, Diary, [+], Workouts, Progress. Icons only, except the current page,
 // which shows its name. The "+" opens Quick actions, where everything else lives (meal plans, foods, recipes,
 // water, profile) together with sign out. Profile is also the avatar in the header.
-export default function BottomNav({ onSignOut }) {
-  const [open, setOpen] = useState(false);
+export default function BottomNav() {
+  const { open } = useQuickAdd();
   const location = useLocation();
   const primary = NAV_ITEMS.filter((item) => item.primary);
   const left = primary.slice(0, 2);
@@ -30,7 +29,7 @@ export default function BottomNav({ onSignOut }) {
         <li>
           <button
             type="button"
-            onClick={() => setOpen(true)}
+            onClick={() => openQuickAdd({ focus: 'food' })}
             aria-haspopup="dialog"
             aria-label="Quick actions"
             className={`mx-1 flex h-11 w-11 items-center justify-center rounded-full text-white transition-[transform,background-color] active:scale-90 ${elsewhere ? 'bg-brand-400' : 'bg-brand-600 hover:bg-brand-400'}`}
@@ -40,7 +39,6 @@ export default function BottomNav({ onSignOut }) {
         </li>
         {right.map(renderSlot)}
       </FloatingBar>
-      <QuickActions open={open} onClose={() => setOpen(false)} onSignOut={onSignOut} />
     </>
   );
 }

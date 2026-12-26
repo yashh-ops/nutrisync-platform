@@ -8,7 +8,7 @@ import { EmptyState } from '../../components/ui/EmptyState.jsx';
 import { Input } from '../../components/ui/Input.jsx';
 import { Select } from '../../components/ui/Select.jsx';
 import { Skeleton } from '../../components/ui/Skeleton.jsx';
-import { DIET_LABELS } from '../../constants/foodOptions.js';
+import { DIET_LABELS, cuisineLabel } from '../../constants/foodOptions.js';
 import { MEAL_LABELS, MEAL_ORDER, guessMeal } from '../../constants/meals.js';
 import { useAuth } from '../../hooks/useAuth.js';
 import { useAsync } from '../../hooks/useAsync.js';
@@ -143,7 +143,7 @@ function Calculator({ food }) {
         </div>
       )}
 
-      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+      <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
         {mode === 'serving' ? (
           <>
             <Select label="Serving size" value={servingId} onChange={(e) => setServingId(e.target.value)}
@@ -202,10 +202,10 @@ export default function FoodDetailPage() {
 
       {food && (
         <div className="mt-4 space-y-6">
-          <div className={`grid gap-6 ${picture.url ? 'md:grid-cols-2 md:items-center' : ''}`}>
+          <div className={`grid grid-cols-1 gap-6 ${picture.url ? 'md:grid-cols-2 md:items-center' : ''}`}>
             <Thumb src={food.image} kind="foods" slug={food.slug} width={1000} eager className="w-full rounded-2xl" />
             <div>
-            <p className="font-mono text-xs text-muted">{food.category?.name} · <span className="capitalize">{food.cuisine}</span></p>
+            <p className="font-mono text-xs text-muted">{food.category?.name} · {cuisineLabel(food.cuisine)}</p>
             <h1 className="mt-1 text-4xl leading-[1.1] text-ink sm:text-5xl">{food.name}</h1>
             {food.aliases.length > 0 && <p className="mt-1 text-sm text-muted">Also called: {food.aliases.join(', ')}</p>}
             {food.description && <p className="mt-3 text-sm text-ink">{food.description}</p>}

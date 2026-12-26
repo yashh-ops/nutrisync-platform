@@ -42,7 +42,7 @@ export default function ProfilePage() {
       <ProfileSummary user={user} />
       <p className="-mt-2 text-sm text-muted">Everything except your name and email is optional. Clear a field and save to remove it.</p>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
       <div className="space-y-6">
         <Card as="section" aria-label="Your account" className="flex flex-col items-center text-center">
           <Avatar name={user.name} className="h-20 w-20 text-2xl" />

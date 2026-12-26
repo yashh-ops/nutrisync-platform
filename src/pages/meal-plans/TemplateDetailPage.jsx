@@ -59,7 +59,7 @@ export default function TemplateDetailPage() {
 
           <Card as="section" aria-labelledby="copy-title">
             <h2 id="copy-title" className="text-xl font-medium text-ink">Copy to my plans</h2>
-            <form onSubmit={copy} noValidate className="mt-4 grid gap-3 sm:grid-cols-[1fr_12rem_auto] sm:items-start">
+            <form onSubmit={copy} noValidate className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-[1fr_12rem_auto] sm:items-start">
               <Input label="Name (optional)" value={name} onChange={(e) => setName(e.target.value)} error={problem.name} placeholder={template.name} />
               <Input label="Day 1 is" type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} error={problem.startDate} hint="Covers seven days." />
               <Button type="submit" className="sm:mt-7" loading={saving}>Copy plan</Button>

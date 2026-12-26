@@ -36,7 +36,7 @@ function Progress({ exercise }) {
       {data && data.history.length === 0 && <p className="mt-3 text-sm text-muted">You have not logged this exercise yet. Your results will appear here after you finish a workout that includes it.</p>}
       {data && data.history.length > 0 && (
         <>
-          <dl className="mt-3 grid gap-2 sm:grid-cols-2">
+          <dl className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
             {rows.map(([label, value]) => <div key={label} className="rounded-xl bg-cream px-3 py-2"><dt className="text-xs text-muted">{label}</dt><dd className="text-sm font-semibold text-ink">{value}</dd></div>)}
           </dl>
           <h3 className="mt-4 text-sm font-medium text-ink">Recent workouts</h3>

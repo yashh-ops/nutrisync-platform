@@ -68,7 +68,7 @@ export default function ExercisesPage() {
       <PageHeader tone="plain" eyebrow="Exercise library" title="Every movement, explained" description="Browse the exercise library." />
       <WorkoutTabs />
 
-      <div className="grid gap-3 sm:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
         <div className="sm:col-span-4">
           <label htmlFor="exercise-search" className="mb-1.5 block text-sm font-medium text-ink">Search</label>
           <input id="exercise-search" type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Try squat or plank"

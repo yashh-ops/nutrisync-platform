@@ -75,7 +75,7 @@ export default function WorkoutPlansPage() {
       <PageHeader tone="inverse" image={UI_IMAGES.stretch} imagePosition="50% 4%" eyebrow="Workout plans" title="Move your body, feel the difference." description="Ready-made plans you can follow, or build your own from the exercise library." />
       <WorkoutTabs />
 
-      <div className="grid items-end gap-3 sm:grid-cols-[1fr_14rem]">
+      <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-[1fr_14rem]">
         <div role="group" aria-label="Level" className="flex flex-wrap gap-2">
           {[{ value: '', label: 'All levels' }, ...Object.entries(DIFFICULTY_LABELS).map(([value, label]) => ({ value, label }))].map(({ value, label }) => {
             const active = difficulty === value;
@@ -89,7 +89,7 @@ export default function WorkoutPlansPage() {
       </div>
 
       <section aria-label="Results" aria-live="polite">
-        {loading && !data && <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" role="status" aria-label="Loading plans">{Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className="h-56" />)}</div>}
+        {loading && !data && <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" role="status" aria-label="Loading plans">{Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className="h-56" />)}</div>}
         {error && <Card><EmptyState title="Could not load workout plans" description={error.message}><Button onClick={reload}>Try again</Button></EmptyState></Card>}
         {data && data.items.length === 0 && (
           <Card><EmptyState icon={SearchX} title="No plans found" description={difficulty || goal ? 'Try different filters.' : 'There are no published workout plans yet.'}>
@@ -98,7 +98,7 @@ export default function WorkoutPlansPage() {
         )}
         {data && data.items.length > 0 && (
           <>
-            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{data.items.map((p) => <PlanCard key={p.id} plan={p} signedIn={Boolean(user)} />)}</ul>
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{data.items.map((p) => <PlanCard key={p.id} plan={p} signedIn={Boolean(user)} />)}</ul>
             <Pagination page={page} totalPages={data.pagination.totalPages} onChange={(p) => setParam('page', p > 1 ? String(p) : '')} />
           </>
         )}

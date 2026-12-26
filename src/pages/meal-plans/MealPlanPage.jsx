@@ -98,7 +98,7 @@ export default function MealPlanPage() {
             })}
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <section aria-labelledby="day-title" className="space-y-4 lg:col-span-2">
               <h2 id="day-title" className="text-lg font-semibold text-ink">{formatDayLabel(activeDay.date)}</h2>
               {MEAL_ORDER.map((type) => (

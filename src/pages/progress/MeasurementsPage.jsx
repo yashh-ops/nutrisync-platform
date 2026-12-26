@@ -85,7 +85,7 @@ export default function MeasurementsPage() {
 
       <Card as="section" aria-labelledby="log-title">
         <h2 id="log-title" className="text-xl font-medium text-ink">Log a measurement</h2>
-        <form onSubmit={save} noValidate className="mt-4 grid gap-3 sm:grid-cols-3 sm:items-start">
+        <form onSubmit={save} noValidate className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:items-start">
           <Select label="What" value={metric} onChange={(e) => { setMetric(e.target.value); setError(''); }} options={METRIC_OPTIONS} />
           <Input label="Date" type="date" value={date} onChange={(e) => setDate(e.target.value)} />
           <Input label={`Value (${unit})`} type="number" step="any" inputMode="decimal" value={value} onChange={(e) => setValue(e.target.value)} error={error} />

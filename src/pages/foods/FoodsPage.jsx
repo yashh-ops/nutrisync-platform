@@ -9,7 +9,7 @@ import { EmptyState } from '../../components/ui/EmptyState.jsx';
 import { Pagination } from '../../components/ui/Pagination.jsx';
 import { Select } from '../../components/ui/Select.jsx';
 import { Skeleton } from '../../components/ui/Skeleton.jsx';
-import { CUISINE_FILTERS, SORT_OPTIONS } from '../../constants/foodOptions.js';
+import { CUISINE_FILTERS, SORT_OPTIONS, cuisineLabel } from '../../constants/foodOptions.js';
 import { MEAL_LABELS, MEAL_ORDER, guessMeal } from '../../constants/meals.js';
 import { useAsync } from '../../hooks/useAsync.js';
 import { useAuth } from '../../hooks/useAuth.js';
@@ -19,6 +19,8 @@ import { localDateKey, isDateKey, formatDayLabel } from '../../utils/dates.js';
 import { defaultPortion, logFood, portionLabel, previewNutrition } from '../../utils/logFood.jsx';
 import { MealPicker } from '../../components/food/MealPicker.jsx';
 import DaySummary, { DayLine } from '../../components/food/DaySummary.jsx';
+import DietChips from '../../components/food/DietChips.jsx';
+import { dietQuery, resolveDiet } from '../../utils/diet.js';
 import MealTray from '../../components/food/MealTray.jsx';
 import QuickAddSheet from '../../components/food/QuickAddSheet.jsx';
 import RecentFoods from '../../components/food/RecentFoods.jsx';
@@ -42,7 +44,7 @@ function FoodCard({ food, carry, signedIn, adding, onOpen, onQuickAdd }) {
     <>
       <Thumb src={food.image} kind="foods" slug={food.slug} />
       <div className="p-3 pr-16 sm:p-4 sm:pr-16">
-        <p className="text-xs text-muted">{food.category?.name} · <span className="capitalize">{food.cuisine}</span></p>
+        <p className="text-xs text-muted">{food.category?.name} · {cuisineLabel(food.cuisine)}</p>
         <h2 className="mt-1 text-base font-semibold text-ink">{food.name}</h2>
         {food.servings.length > 0 && <p className="mt-2 text-sm text-ink">{portionLabel(food, portion)} <span className="text-xs text-muted">· {previewNutrition(food, portion).calories} kcal</span></p>}
         <p className={`${food.servings.length > 0 ? 'mt-0.5 text-xs text-muted' : 'mt-2 text-sm text-ink'}`}>{n.calories} kcal <span className="text-xs text-muted">per 100 {food.baseUnit}</span></p>
@@ -77,7 +79,6 @@ export default function FoodsPage() {
   const cuisine = params.get('cuisine') ?? '';
   const sort = params.get('sort') ?? 'name';
   const page = Math.max(1, Number(params.get('page')) || 1);
-  const mine = params.get('mine') === '1';
   // Which meal and day foods are added to. It starts from the link (the diary and dashboard "+" buttons set it) or from
   // the time of day, and the person can change the meal with one tap, so they never have to leave this list.
   const diaryDate = isDateKey(params.get('date')) ? params.get('date') : localDateKey();
@@ -116,9 +117,11 @@ export default function FoodsPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch]);
 
-  // "Match my diet" uses the preferences from the profile (non-vegetarian needs no filter).
-  const myDiets = (user?.profile?.dietaryPreferences ?? []).filter((d) => d !== 'non_vegetarian');
-  const diet = mine && myDiets.length > 0 ? myDiets.join(',') : '';
+  // The list opens on the saved diet from the profile (if any); the Veg / Non-veg / Egg / Vegan chips change it.
+  const dietParam = params.get('diet') ?? '';
+  const resolved = resolveDiet(user, dietParam);
+  const diet = dietQuery(user, resolved);
+  const chooseDiet = (v) => setParam('diet', v || (resolved.fromProfile || dietParam ? 'all' : ''));
 
   const categories = useAsync(listFoodCategories, []);
   const { data, error, loading, reload } = useAsync(
@@ -126,7 +129,7 @@ export default function FoodsPage() {
     [q, category, cuisine, diet, sort, page]
   );
 
-  const hasFilters = Boolean(q || category || cuisine || mine);
+  const hasFilters = Boolean(q || category || cuisine || dietParam);
   const showSampleNote = data?.items.some((f) => f.dataSource?.kind === 'sample' || !f.verified);
 
   function clearFilters() {
@@ -136,7 +139,7 @@ export default function FoodsPage() {
 
   return (
     <div className="mx-auto max-w-6xl">
-      <PageHeader eyebrow={user ? 'Nutrition' : 'Food database'} title={user ? 'Log your meals' : 'Foods'} description={user ? 'Tap + to add one serving. Tap a food to choose the amount.' : 'Search the food database. Values are per 100 g or 100 ml unless stated.'} />
+      <PageHeader eyebrow={user ? 'Nutrition' : 'Food database'} title={user ? 'Log your meals' : 'Foods'} description={user ? 'Tap + to add one serving, or tap a food to choose the amount. The list follows your diet.' : 'Search the food database. Values are per 100 g or 100 ml unless stated.'} />
       <div className={user ? 'grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_19rem]' : ''}>
       <div className="min-w-0">
       {user && (
@@ -149,9 +152,9 @@ export default function FoodsPage() {
           <DayLine date={diaryDate} />
         </section>
       )}
-      {user && !q && !category && !cuisine && !mine && <RecentFoods mealType={activeMeal} date={diaryDate} className="mt-5" />}
+      {user && !q && !category && !cuisine && !dietParam && <RecentFoods mealType={activeMeal} date={diaryDate} className="mt-5" />}
 
-      <div className="mt-5 grid gap-3 sm:mt-6 sm:grid-cols-[1fr_12rem]">
+      <div className="mt-5 grid grid-cols-1 gap-3 sm:mt-6 sm:grid-cols-[1fr_12rem]">
         <div>
           <label htmlFor="food-search" className="sr-only">Search foods</label>
           <div className="relative">
@@ -163,7 +166,9 @@ export default function FoodsPage() {
         <Select label="Sort by" value={sort} onChange={(e) => setParam('sort', e.target.value === 'name' ? '' : e.target.value)} options={SORT_OPTIONS} className="[&>label]:sr-only" />
       </div>
 
-      <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Cuisine">
+      <DietChips value={resolved.diet} onChange={chooseDiet} fromProfile={resolved.fromProfile} noun="foods" className="mt-4" />
+
+      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Cuisine">
         {CUISINE_FILTERS.map(({ value, label }) => {
           const active = cuisine === value;
           return (
@@ -181,13 +186,6 @@ export default function FoodsPage() {
         </div>
         {categories.error && <p className="mt-2 text-xs text-danger">Could not load categories.</p>}
       </div>
-
-      {user && myDiets.length > 0 && (
-        <label className="mt-4 flex items-center gap-2 text-sm text-ink">
-          <input type="checkbox" checked={mine} onChange={(e) => setParam('mine', e.target.checked ? '1' : '')} className="h-4 w-4 rounded border-line accent-brand-700" />
-          Only show foods that match my diet ({myDiets.map((d) => d.replace('_', ' ')).join(', ')})
-        </label>
-      )}
 
       {showSampleNote && (
         <p className="mt-4 rounded-xl bg-brand-50 px-4 py-3 text-sm text-brand-800">

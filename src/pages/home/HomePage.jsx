@@ -17,7 +17,7 @@ import { useImageUrl } from '../../utils/images.js';
 const AREAS = [
   { to: '/foods', title: 'Food diary', image: UI_IMAGES.smoothie, text: 'Search Indian and international foods, pick a serving, and see calories and macros for each meal and for the day.' },
   { to: '/workouts', title: 'Workouts', image: UI_IMAGES.stretch, text: 'Follow a published programme or build your own, then log sets, reps, weights and time as you train.' },
-  { to: '/recipes', title: 'Recipes and meal plans', image: UI_IMAGES.bowl, text: 'Scale a recipe to your servings, fill a seven-day plan, copy a ready-made one, and get a combined shopping list.' },
+  { to: '/recipes', title: 'Recipes and meal plans', image: UI_IMAGES.bowl, text: 'Recipes from kitchens around the world, filtered to your diet: veg, non-veg, egg or vegan. Scale them, plan a week, and get one shopping list.' },
 ];
 const ALSO = [
   ['Water', 'Set a daily target and add amounts in ml or fl oz.'],
@@ -142,7 +142,7 @@ export default function HomePage() {
               Record what you eat and drink, follow a workout plan, and compare each day with targets worked out from your own age, size and activity.
               The targets are estimates, and you can change any of them.
             </p>
-            <ul className="mt-9 grid gap-x-6 gap-y-10 sm:grid-cols-3">
+            <ul className="mt-9 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-3">
               {AREAS.map((a) => (
                 <li key={a.to}>
                   <Link to={a.to} className="group block">
@@ -155,7 +155,7 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
-            <dl className="mt-12 grid gap-x-10 border-t-2 border-brand-800 sm:grid-cols-2">
+            <dl className="mt-12 grid grid-cols-1 gap-x-10 border-t-2 border-brand-800 sm:grid-cols-2">
               {ALSO.map(([term, text]) => (
                 <div key={term} className="border-b border-line py-4 sm:border-b-0">
                   <dt className="text-sm font-semibold text-ink">{term}</dt>
@@ -174,7 +174,7 @@ export default function HomePage() {
           {announcements.length > 0 && (
             <section aria-labelledby="news-title" className="border-t-2 border-brand-800 py-10">
               <h2 id="news-title" className="font-display text-2xl font-normal text-ink">Recent changes</h2>
-              <ul className="mt-6 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+              <ul className="mt-6 grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2">
                 {announcements.map((a) => (
                   <li key={a.id}>
                     <h3 className="text-base font-semibold text-ink">{a.title}</h3>
@@ -187,7 +187,7 @@ export default function HomePage() {
           )}
 
           {sections.length > 0 && (
-            <div className="grid gap-x-10 gap-y-10 border-t border-line py-10 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-x-10 gap-y-10 border-t border-line py-10 sm:grid-cols-2">
               {sections.map((x) => (
                 <section key={x.id}>
                   <h2 className="font-display text-xl font-normal text-ink">{x.title}</h2>

@@ -133,7 +133,7 @@ export default function HydrationPage() {
 
       {d && (
         <>
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <Card as="section" aria-labelledby="water-title">
             <h2 id="water-title" className="text-xl font-medium text-ink">Water</h2>
             <div className="mt-4 flex flex-wrap items-center gap-6">
@@ -206,7 +206,7 @@ export default function HydrationPage() {
       <Card as="section" aria-labelledby="settings-title">
         <h2 id="settings-title" className="text-xl font-medium text-ink">Daily target and units</h2>
         <p className="mt-1 text-sm text-muted">A new target applies from today. Earlier days keep the target they had.</p>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Select label="Show amounts in" value={unit} onChange={changeUnit} options={availableUnitOptions(VOLUME_UNIT_OPTIONS, unit, settings)} />
           <form onSubmit={saveTarget} noValidate className="flex items-start gap-2">
             <Input

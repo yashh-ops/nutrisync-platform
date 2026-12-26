@@ -9,6 +9,7 @@ import QuickActions from '../components/layout/QuickActions.jsx';
 import Sidebar from '../components/layout/Sidebar.jsx';
 import { Button } from '../components/ui/Button.jsx';
 import { useAuth } from '../hooks/useAuth.js';
+import { openQuickAdd } from '../hooks/useQuickAdd.js';
 
 // Searches the food list: that is the one search that exists. (Recipes have their own search on their page.)
 function TopSearch() {
@@ -33,7 +34,6 @@ function TopSearch() {
 export default function AppLayout() {
   const { user, logout } = useAuth();
   const [signingOut, setSigningOut] = useState(false);
-  const [quickOpen, setQuickOpen] = useState(false);
   const location = useLocation();
 
   async function handleSignOut() {
@@ -53,7 +53,7 @@ export default function AppLayout() {
         <header className="hidden items-center justify-between gap-4 bg-cream px-10 py-4 md:flex">
           <TopSearch />
           <div className="flex items-center gap-3">
-            <Button size="sm" onClick={() => setQuickOpen(true)} aria-haspopup="dialog"><Plus className="h-4 w-4" aria-hidden="true" />Quick add</Button>
+            <Button size="sm" onClick={() => openQuickAdd({ focus: 'food' })} aria-haspopup="dialog"><Plus className="h-4 w-4" aria-hidden="true" />Quick add</Button>
             <Link to="/profile" aria-label="Your profile"><Avatar name={user.name} className="h-9 w-9 text-sm" /></Link>
           </div>
         </header>
@@ -65,8 +65,8 @@ export default function AppLayout() {
           <div key={location.pathname} className="animate-rise"><Outlet /></div>
         </main>
       </div>
-      <BottomNav onSignOut={handleSignOut} />
-      <QuickActions open={quickOpen} onClose={() => setQuickOpen(false)} />
+      <BottomNav />
+      <QuickActions onSignOut={handleSignOut} />
     </div>
   );
 }

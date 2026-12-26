@@ -1,5 +1,6 @@
 import { Plus } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { openQuickAdd } from '../../hooks/useQuickAdd.js';
 import { Card } from '../../components/ui/Card.jsx';
 import { Thumb } from '../../components/ui/Thumb.jsx';
 import { MEAL_LABELS, MEAL_ORDER } from '../../constants/meals.js';
@@ -27,10 +28,10 @@ export default function TodayMeals({ day, date }) {
                 </span>
               </Link>
               {entries.length > 0 && <span className="text-sm tabular text-ink">{totals.calories}<span className="text-xs text-muted"> kcal</span></span>}
-              <Link to={`/foods?meal=${type}&date=${date}&focus=1`} aria-label={`Add food to ${MEAL_LABELS[type].toLowerCase()}`}
+              <button type="button" onClick={() => openQuickAdd({ meal: type, focus: 'food' })} aria-label={`Add food to ${MEAL_LABELS[type].toLowerCase()}`}
                 className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line text-brand-700 transition-[transform,background-color] hover:bg-brand-50 active:scale-90">
                 <Plus className="h-5 w-5" aria-hidden="true" />
-              </Link>
+              </button>
             </li>
           );
         })}

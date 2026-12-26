@@ -64,3 +64,10 @@ dialog[open]::backdrop { animation: fade 240ms ease-out both; }
     scroll-behavior: auto !important;
   }
 }
+
+
+/* A wide child (a row of chips, a table) must scroll inside its own box and never widen the page or its grid column. */
+@layer base {
+  html, body { overflow-x: clip; }
+  .grid > * { min-width: 0; }
+}

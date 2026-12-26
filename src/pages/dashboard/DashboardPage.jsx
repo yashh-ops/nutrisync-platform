@@ -58,7 +58,7 @@ export default function DashboardPage() {
       <DashboardHero greeting={greeting} first={first} dateLine={dateLine} hero={hero} streak={streak} />
 
       {/* On a phone the quick actions come first, because they are what people open the app to do. */}
-      <div className="grid gap-5 md:gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-5 md:gap-6 lg:grid-cols-12">
         <div className="order-2 lg:order-1 lg:col-span-5">
           {loading && !data && <div role="status" aria-label="Loading today"><Skeleton className="h-72 w-full" /></div>}
           {error && <Card><EmptyState title="Could not load today" description={error.message}><Button onClick={reload}>Try again</Button></EmptyState></Card>}
@@ -69,7 +69,7 @@ export default function DashboardPage() {
       </div>
 
       {data && (
-        <div className="grid gap-5 md:gap-6 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 md:gap-6 lg:grid-cols-3">
           <WorkoutSnapshot />
           <TodayMeals day={data} date={today} />
           <WeekGlance />
@@ -77,7 +77,7 @@ export default function DashboardPage() {
       )}
 
       {data && (
-        <div className="grid gap-5 md:gap-6 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 md:gap-6 lg:grid-cols-3">
           <div className="lg:col-span-2"><GoalsSnapshot /></div>
           {suggestions.length > 0 && (
             <Card as="section" aria-labelledby="next-title" className="border-brand-200 bg-brand-50">

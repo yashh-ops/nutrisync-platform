@@ -153,7 +153,7 @@ function GoalForm({ prefs, today, onCreated }) {
   return (
     <Card as="section" aria-labelledby="new-goal-title">
       <h2 id="new-goal-title" className="text-xl font-medium text-ink">Add a goal</h2>
-      <form onSubmit={submit} noValidate className="mt-4 grid gap-3 sm:grid-cols-2">
+      <form onSubmit={submit} noValidate className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Select label="I want to" value={type} onChange={(e) => { setType(e.target.value); setError(''); setNeedsMeasurement(false); }} options={GOAL_TYPE_OPTIONS} className="sm:col-span-2" />
         {measurement && <Select label="Measure" value={metric} onChange={(e) => setMetric(e.target.value)} options={Object.entries(METRIC_LABELS).map(([value, label]) => ({ value, label }))} />}
         <Input label={measurement ? `Target (${unitFor(metric, prefs)})` : type === 'workouts_per_week' ? 'Workouts per week' : 'Days per week'} type="number" step="any" inputMode="decimal"

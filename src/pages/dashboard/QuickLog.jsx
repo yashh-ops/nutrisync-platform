@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import RecentFoods from '../../components/food/RecentFoods.jsx';
 import { Card } from '../../components/ui/Card.jsx';
 import { mealForNow } from '../../components/layout/QuickActions.jsx';
+import { openQuickAdd } from '../../hooks/useQuickAdd.js';
 import { notifyDataChanged } from '../../hooks/useAsync.js';
 import { useAuth } from '../../hooks/useAuth.js';
 import { addWater } from '../../services/hydrationService.js';
@@ -49,13 +50,13 @@ export default function QuickLog({ date }) {
   return (
     <Card as="section" aria-labelledby="quick-title" className="h-full p-5">
       <h2 id="quick-title" className="font-display text-2xl font-normal text-ink">Quick actions</h2>
-      <div className="mt-4 grid grid-cols-2 gap-2.5">
-        <Link to={`/foods?meal=${meal}&date=${date}&focus=1`} className={tile}>
+      <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-2">
+        <button type="button" onClick={() => openQuickAdd({ meal, focus: 'food' })} className={tile}>
           <Apple className="h-6 w-6 text-brand-700" aria-hidden="true" />Add food
-        </Link>
-        <Link to="/workouts" className={tile}>
+        </button>
+        <button type="button" onClick={() => openQuickAdd()} className={tile}>
           <Dumbbell className="h-6 w-6 text-brand-700" aria-hidden="true" />Start workout
-        </Link>
+        </button>
         <button type="button" onClick={water} disabled={adding} aria-label={`Log water: add ${formatVolume(250, unit)}`} className={`${tile} disabled:opacity-60`}>
           <Droplets className="h-6 w-6 text-brand-700" aria-hidden="true" />Log water
         </button>
