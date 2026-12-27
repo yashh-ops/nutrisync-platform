@@ -1,6 +1,5 @@
 import { PageHeader } from '../../components/common/PageHeader.jsx';
 import { ACTIVITY_OPTIONS, DIET_OPTIONS, GOAL_OPTIONS } from '../../constants/profileOptions.js';
-import { UI_IMAGES } from '../../constants/uiImages.js';
 import { cmToFeetInches, fromKg } from '../../utils/units.js';
 
 const labelOf = (options, value) => options.find((o) => o.value === value)?.label;
@@ -38,7 +37,7 @@ export default function ProfileSummary({ user }) {
   ];
 
   return (
-    <PageHeader tone="inverse" image={UI_IMAGES.plant} imagePosition="50% 40%" eyebrow="Your profile" title={`Welcome back, ${user.name.split(' ')[0]}.`} description="Here is your personal fitness overview. Change anything in the forms below.">
+    <PageHeader tone="inverse" eyebrow="Your profile" title={`Welcome back, ${user.name.split(' ')[0]}.`} description="Here is your personal fitness overview. Change anything in the forms below.">
       <dl className="grid max-w-md grid-cols-3 gap-4">
         {body.map(([term, value]) => (
           <div key={term}><dt className="text-xs text-cream/75">{term}</dt><dd className="mt-0.5 font-display text-2xl font-normal leading-tight tabular text-cream">{value}</dd></div>

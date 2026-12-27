@@ -1,9 +1,7 @@
-import { Apple, Droplets, Dumbbell, TrendingUp } from 'lucide-react';
+import { Apple, Droplets, Dumbbell } from 'lucide-react';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { Link } from 'react-router-dom';
-import RecentFoods from '../../components/food/RecentFoods.jsx';
-import { Card } from '../../components/ui/Card.jsx';
 import { mealForNow } from '../../components/layout/QuickActions.jsx';
 import { notifyDataChanged } from '../../hooks/useAsync.js';
 import { useAuth } from '../../hooks/useAuth.js';
@@ -23,47 +21,38 @@ export function loggingStreak(days, today) {
   return streak;
 }
 
-const tile = 'flex min-h-[88px] flex-col items-center justify-center gap-2 rounded-xl border border-line bg-cream px-2 text-center text-sm font-medium text-ink transition-[transform,background-color,border-color] hover:border-brand-200 hover:bg-brand-50 active:scale-95';
+const tile = 'flex min-h-[56px] items-center justify-center gap-2 rounded-xl border border-line bg-card px-3 text-sm font-semibold text-ink shadow-soft transition-[transform,background-color,border-color] hover:border-brand-200 hover:bg-brand-50 active:scale-[0.97]';
 
-// The four things people do many times a day, one tap each. Food, workout and progress open their pages; water is
-// saved the moment it is tapped. "Log again" below re-adds a food eaten before.
+// The three things people do most, one tap each, in a single slim row. Food and workouts open their own pages; water is
+// saved the moment it is tapped (the button shows a spinner and then a check, and the numbers below update).
 export default function QuickLog({ date }) {
   const { user } = useAuth();
   const unit = user?.preferences?.volumeUnit ?? 'ml';
-  const meal = mealForNow();
-  const [adding, setAdding] = useState(false);
+  const [state, setState] = useState('idle'); // idle | adding | done
 
   async function water() {
-    setAdding(true);
+    if (state === 'adding') return;
+    setState('adding');
     try {
       await addWater(date, 250);
       notifyDataChanged();
+      setState('done');
       toast.success(`Added ${formatVolume(250, unit)} of water`);
+      setTimeout(() => setState('idle'), 1200);
     } catch (error) {
       toast.error(error.message);
-    } finally {
-      setAdding(false);
+      setState('idle');
     }
   }
 
   return (
-    <Card as="section" aria-labelledby="quick-title" className="h-full p-5">
-      <h2 id="quick-title" className="font-display text-2xl font-normal text-ink">Quick actions</h2>
-      <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-2">
-        <Link to={`/add-food?meal=${meal}`} className={tile}>
-          <Apple className="h-6 w-6 text-brand-700" aria-hidden="true" />Add food
-        </Link>
-        <Link to="/start-workout" className={tile}>
-          <Dumbbell className="h-6 w-6 text-brand-700" aria-hidden="true" />Start workout
-        </Link>
-        <button type="button" onClick={water} disabled={adding} aria-label={`Log water: add ${formatVolume(250, unit)}`} className={`${tile} disabled:opacity-60`}>
-          <Droplets className="h-6 w-6 text-brand-700" aria-hidden="true" />Log water
-        </button>
-        <Link to="/progress" className={tile}>
-          <TrendingUp className="h-6 w-6 text-brand-700" aria-hidden="true" />Track progress
-        </Link>
-      </div>
-      <RecentFoods mealType={meal} date={date} className="mt-5" />
-    </Card>
+    <section aria-label="Quick actions" className="grid grid-cols-3 gap-2 sm:gap-3">
+      <Link to={`/add-food?meal=${mealForNow()}`} className={tile}><Apple className="h-5 w-5 text-brand-700" aria-hidden="true" />Add food</Link>
+      <Link to="/start-workout" className={tile}><Dumbbell className="h-5 w-5 text-brand-700" aria-hidden="true" />Workout</Link>
+      <button type="button" onClick={water} aria-busy={state === 'adding' || undefined} aria-label={`Log water: add ${formatVolume(250, unit)}`} className={`${tile} aria-busy:cursor-progress`}>
+        <Droplets className={`h-5 w-5 ${state === 'done' ? 'text-brand-700' : 'text-brand-700'} ${state === 'adding' ? 'animate-pulse' : ''}`} aria-hidden="true" />
+        {state === 'done' ? 'Added' : 'Water'}
+      </button>
+    </section>
   );
 }

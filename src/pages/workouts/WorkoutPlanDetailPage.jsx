@@ -3,6 +3,7 @@ import toast from 'react-hot-toast';
 import { Link, useParams } from 'react-router-dom';
 import { Button } from '../../components/ui/Button.jsx';
 import { Thumb } from '../../components/ui/Thumb.jsx';
+import WorkoutVideo from '../../components/workouts/WorkoutVideo.jsx';
 import { Card } from '../../components/ui/Card.jsx';
 import { EmptyState } from '../../components/ui/EmptyState.jsx';
 import { Skeleton } from '../../components/ui/Skeleton.jsx';
@@ -50,7 +51,9 @@ export default function WorkoutPlanDetailPage() {
       {plan && (
         <div className="mt-4 space-y-6">
           <div>
-            <Thumb src={plan.image} kind="workout-plans" slug={plan.slug} width={1200} ratio="aspect-[16/9]" eager className="mb-5 max-h-80 w-full rounded-xl" />
+            {plan.videoId
+              ? <WorkoutVideo videoId={plan.videoId} title={plan.name} image={plan.image} kind="workout-plans" slug={plan.slug} />
+              : <Thumb src={plan.image} kind="workout-plans" slug={plan.slug} width={1200} ratio="aspect-[16/9]" eager className="mb-5 max-h-80 w-full rounded-xl" />}
             <p className="text-xs text-muted">{DIFFICULTY_LABELS[plan.difficulty]} · {GOAL_LABELS[plan.goal]}</p>
             <h1 className="mt-1 text-2xl font-medium text-ink">{plan.name}</h1>
             {plan.description && <p className="mt-3 text-sm text-ink">{plan.description}</p>}

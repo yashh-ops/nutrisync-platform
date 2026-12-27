@@ -17,7 +17,7 @@ export default function PublicBottomNav() {
       {ITEMS.map(({ to, label, icon: Icon, end }) => (
         <li key={to} className="flex-1">
           <NavLink to={to} end={end} className={(state) => `${barLink(state)} w-full`}>
-            <Icon className="h-[22px] w-[22px]" aria-hidden="true" /><span>{label}</span>
+            <Icon className="h-5 w-5" aria-hidden="true" /><span>{label}</span>
           </NavLink>
         </li>
       ))}

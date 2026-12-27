@@ -1,4 +1,4 @@
-import { ArrowRight, Search } from 'lucide-react';
+import { Apple, ArrowRight, ChefHat, Dumbbell, Search } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Logo } from '../../components/common/Logo.jsx';
@@ -13,9 +13,9 @@ import { useImageUrl } from '../../utils/images.js';
 
 // The three big areas of the app, each with a photograph. Every line describes a screen that exists.
 const AREAS = [
-  { to: '/foods', title: 'Food diary', image: UI_IMAGES.smoothie, text: 'Search Indian and international foods, pick a serving, and see calories and macros for each meal and for the day.' },
-  { to: '/workouts', title: 'Workouts', image: UI_IMAGES.stretch, text: 'Follow a published programme or build your own, then log sets, reps, weights and time as you train.' },
-  { to: '/recipes', title: 'Recipes and meal plans', image: UI_IMAGES.bowl, text: 'Recipes from kitchens around the world, filtered to your diet: veg, non-veg, egg or vegan. Scale them, plan a week, and get one shopping list.' },
+  { to: '/foods', title: 'Food diary', icon: Apple, text: 'Search Indian and international foods, pick a serving, and see calories and macros for each meal and for the day.' },
+  { to: '/workouts', title: 'Workouts', icon: Dumbbell, text: 'Follow a published programme or build your own, then log sets, reps, weights and time as you train.' },
+  { to: '/recipes', title: 'Recipes and meal plans', icon: ChefHat, text: 'Recipes from kitchens around the world, filtered to your diet: veg, non-veg, egg or vegan. Scale them, plan a week, and get one shopping list.' },
 ];
 const ALSO = [
   ['Water', 'Set a daily target and add amounts in ml or fl oz.'],
@@ -125,13 +125,11 @@ export default function HomePage() {
               Record what you eat and drink, follow a workout plan, and compare each day with targets worked out from your own age, size and activity.
               The targets are estimates, and you can change any of them.
             </p>
-            <ul className="mt-9 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-3">
+            <ul className="mt-9 grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-3">
               {AREAS.map((a) => (
                 <li key={a.to}>
                   <Link to={a.to} className="group block">
-                    <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-brand-100">
-                      <img src={a.image} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none" />
-                    </div>
+                    <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-100 text-brand-800 transition-colors group-hover:bg-brand-200"><a.icon className="h-6 w-6" aria-hidden="true" /></span>
                     <h3 className="mt-4 font-display text-2xl font-normal text-ink group-hover:text-brand-700">{a.title}</h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-muted">{a.text}</p>
                   </Link>

@@ -1,15 +1,13 @@
-import { Plus, Search, SearchX } from 'lucide-react';
+import { Plus, Search, SearchX, SlidersHorizontal } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { PageHeader } from '../../components/common/PageHeader.jsx';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Button } from '../../components/ui/Button.jsx';
-import { Thumb } from '../../components/ui/Thumb.jsx';
 import { Card } from '../../components/ui/Card.jsx';
 import { EmptyState } from '../../components/ui/EmptyState.jsx';
 import { Pagination } from '../../components/ui/Pagination.jsx';
-import { Select } from '../../components/ui/Select.jsx';
 import { Skeleton } from '../../components/ui/Skeleton.jsx';
-import { CUISINE_FILTERS, SORT_OPTIONS, cuisineLabel } from '../../constants/foodOptions.js';
+import { cuisineLabel } from '../../constants/foodOptions.js';
 import { MEAL_LABELS, MEAL_ORDER, guessMeal } from '../../constants/meals.js';
 import { useAsync } from '../../hooks/useAsync.js';
 import { useAuth } from '../../hooks/useAuth.js';
@@ -18,37 +16,29 @@ import { listFoodCategories, listFoods } from '../../services/foodService.js';
 import { localDateKey, isDateKey, formatDayLabel } from '../../utils/dates.js';
 import { defaultPortion, logFood, portionLabel, previewNutrition } from '../../utils/logFood.jsx';
 import { MealPicker } from '../../components/food/MealPicker.jsx';
-import DaySummary, { DayLine } from '../../components/food/DaySummary.jsx';
+import DaySummary from '../../components/food/DaySummary.jsx';
 import DietChips from '../../components/food/DietChips.jsx';
+import FoodFilterSheet from '../../components/food/FoodFilterSheet.jsx';
+import FoodPicture from '../../components/food/FoodPicture.jsx';
 import { dietQuery, resolveDiet } from '../../utils/diet.js';
 import MealTray from '../../components/food/MealTray.jsx';
 import QuickAddSheet from '../../components/food/QuickAddSheet.jsx';
 import RecentFoods from '../../components/food/RecentFoods.jsx';
 
-// One category in the sideways-scrolling strip.
-function CategoryChip({ category, active, onPick }) {
-  return (
-    <button type="button" aria-pressed={active} onClick={() => onPick(category.slug)}
-      className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-full border px-4 text-sm font-medium transition-colors ${active ? 'border-brand-700 bg-brand-700 text-white' : 'border-line bg-card text-ink hover:bg-brand-50'}`}>
-      {category.slug ? category.name : 'All foods'}
-    </button>
-  );
-}
-
-// Signed in: tap the card to choose the amount (a sheet opens over the list), or tap + to add one serving straight away
-// (you can undo it from the message that appears). Signed out: the card opens the food's page.
+// An image-led card: picture (or a designed category placeholder), name, serving and the numbers that matter.
+// Signed in: tap the card to choose the amount (a sheet opens), or tap + to add one serving straight away (with Undo).
+// Signed out: the card opens the food's page.
 function FoodCard({ food, carry, signedIn, adding, onOpen, onQuickAdd }) {
   const n = food.nutrition;
   const portion = defaultPortion(food);
+  const perServing = food.servings.length > 0;
   const body = (
     <>
-      <Thumb src={food.image} kind="foods" slug={food.slug} />
-      <div className="p-3 pr-16 sm:p-4 sm:pr-16">
-        <p className="text-xs text-muted">{food.category?.name} · {cuisineLabel(food.cuisine)}</p>
-        <h2 className="mt-1 text-base font-semibold text-ink">{food.name}</h2>
-        {food.servings.length > 0 && <p className="mt-2 text-sm text-ink">{portionLabel(food, portion)} <span className="text-xs text-muted">· {previewNutrition(food, portion).calories} kcal</span></p>}
-        <p className={`${food.servings.length > 0 ? 'mt-0.5 text-xs text-muted' : 'mt-2 text-sm text-ink'}`}>{n.calories} kcal <span className="text-xs text-muted">per 100 {food.baseUnit}</span></p>
-        <p className="mt-1 text-xs text-muted">Protein {n.proteinG} g · Carbs {n.carbsG} g · Fat {n.fatG} g</p>
+      <FoodPicture food={food} className="aspect-[4/3] w-full" />
+      <div className="p-3 pr-14">
+        <h2 className="line-clamp-2 min-h-[2.5rem] text-[15px] font-semibold leading-tight text-ink">{food.name}</h2>
+        <p className="mt-1 truncate text-sm text-ink">{perServing ? `${portionLabel(food, portion)} · ${previewNutrition(food, portion).calories} kcal` : `${n.calories} kcal per 100 ${food.baseUnit}`}</p>
+        <p className="mt-0.5 truncate text-xs text-muted">P {n.proteinG} g · C {n.carbsG} g · F {n.fatG} g per 100 {food.baseUnit}</p>
       </div>
     </>
   );
@@ -60,8 +50,8 @@ function FoodCard({ food, carry, signedIn, adding, onOpen, onQuickAdd }) {
         <Link to={`/foods/${food.id}${carry}`} className="group block transition-colors hover:bg-brand-50">{body}</Link>
       )}
       {signedIn && (
-        <button type="button" onClick={() => onQuickAdd(food)} disabled={adding} aria-label={`Add ${portionLabel(food, portion)} of ${food.name}`}
-          className="absolute bottom-3 right-3 flex h-11 w-11 items-center justify-center rounded-full bg-brand-700 text-white shadow-lift transition-[transform,background-color] hover:bg-brand-800 active:scale-90 disabled:opacity-60">
+        <button type="button" onClick={() => onQuickAdd(food)} disabled={adding} aria-label={`Add ${portionLabel(food, portion)} of ${food.name}`} aria-busy={adding || undefined}
+          className="absolute bottom-2.5 right-2.5 flex h-10 w-10 items-center justify-center rounded-full border border-brand-700 bg-card text-brand-700 transition-[transform,background-color,color] hover:bg-brand-700 hover:text-white active:scale-90 disabled:opacity-100 aria-busy:cursor-progress">
           <Plus className="h-5 w-5" aria-hidden="true" />
         </button>
       )}
@@ -130,6 +120,8 @@ export default function FoodsPage() {
   );
 
   const hasFilters = Boolean(q || category || cuisine || dietParam);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const moreActive = [cuisine, category, sort !== 'name' ? sort : ''].filter(Boolean).length; // filters that live in the sheet
   const showSampleNote = data?.items.some((f) => f.dataSource?.kind === 'sample' || !f.verified);
 
   function clearFilters() {
@@ -139,88 +131,69 @@ export default function FoodsPage() {
 
   return (
     <div className="mx-auto max-w-6xl">
-      <PageHeader eyebrow={user ? 'Nutrition' : 'Food database'} title={user ? 'Log your meals' : 'Foods'} description={user ? 'Tap + to add one serving, or tap a food to choose the amount. The list follows your diet.' : 'Search the food database. Values are per 100 g or 100 ml unless stated.'} />
-      <div className={user ? 'grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_19rem]' : ''}>
-      <div className="min-w-0">
-      {user && (
-        <section aria-label="Where to add" className="rounded-xl border border-brand-200 bg-brand-50 p-3 sm:p-4">
-          <div className="flex items-baseline justify-between gap-3">
-            <p className="text-sm font-semibold text-brand-900">Adding to {MEAL_LABELS[activeMeal].toLowerCase()}, {formatDayLabel(diaryDate).toLowerCase()}</p>
-            <Link to={`/diary?date=${diaryDate}`} className="text-sm font-medium text-brand-800 underline underline-offset-2">Open diary</Link>
+      <PageHeader tone="compact" title={user ? 'Foods' : 'Foods'} description={user ? 'Find a food and add it to your diary. The list follows your diet.' : 'Search the food database. Values are per 100 g or 100 ml unless stated.'} />
+      <div className={user ? 'grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_19rem]' : ''}>
+        <div className="min-w-0">
+          <div className="flex gap-2">
+            <div className="relative flex-1">
+              <label htmlFor="food-search" className="sr-only">Search foods</label>
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden="true" />
+              <input id="food-search" ref={searchRef} type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search foods, for example roti or paneer"
+                className="w-full rounded-full border border-line bg-card py-3 pl-11 pr-4 text-sm" />
+            </div>
+            <button type="button" onClick={() => setFiltersOpen(true)} aria-haspopup="dialog"
+              className="relative flex min-h-[46px] shrink-0 items-center gap-2 rounded-full border border-line bg-card px-4 text-sm font-medium text-ink transition-colors hover:bg-brand-50">
+              <SlidersHorizontal className="h-4 w-4" aria-hidden="true" /><span className="hidden sm:inline">More filters</span><span className="sm:hidden">Filters</span>
+              {moreActive > 0 && <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-brand-800 px-1 text-xs font-semibold text-cream">{moreActive}</span>}
+            </button>
           </div>
-          <MealPicker value={activeMeal} onChange={setActiveMeal} className="mt-2.5" />
-          <DayLine date={diaryDate} />
-        </section>
-      )}
-      {user && !q && !category && !cuisine && !dietParam && <RecentFoods mealType={activeMeal} date={diaryDate} className="mt-5" />}
 
-      <div className="mt-5 grid grid-cols-1 gap-3 sm:mt-6 sm:grid-cols-[1fr_12rem]">
-        <div>
-          <label htmlFor="food-search" className="sr-only">Search foods</label>
-          <div className="relative">
-            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden="true" />
-            <input id="food-search" ref={searchRef} type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search for food, for example roti, paneer or banana"
-              className="w-full rounded-full border border-line bg-card py-3 pl-11 pr-4 text-sm" />
-          </div>
+          <DietChips value={resolved.diet} onChange={chooseDiet} fromProfile={resolved.fromProfile} noun="foods" className="mt-3" />
+
+          {user && (
+            <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2" role="group" aria-label="Meal to add to">
+              <p className="text-sm text-muted">Add to <span className="text-ink">{formatDayLabel(diaryDate).toLowerCase()}</span></p>
+              <MealPicker value={activeMeal} onChange={setActiveMeal} compact />
+            </div>
+          )}
+          {user && !q && !category && !cuisine && !dietParam && <RecentFoods mealType={activeMeal} date={diaryDate} className="mt-4" />}
+
+          {showSampleNote && (
+            <p className="mt-4 rounded-xl bg-brand-50 px-4 py-3 text-sm text-brand-800">
+              Some values here are approximate sample data and have not been verified. Check food labels for exact figures.
+            </p>
+          )}
+
+          <section aria-label="Results" aria-live="polite" className="mt-5">
+            {loading && !data && (
+              <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-3" role="status" aria-label="Loading foods">
+                {Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className="h-60" />)}
+              </div>
+            )}
+            {error && <Card><EmptyState title="Could not load foods" description={error.message}><Button onClick={reload}>Try again</Button></EmptyState></Card>}
+            {data && data.items.length === 0 && (
+              <Card>
+                <EmptyState icon={SearchX} title="No foods found" description={hasFilters ? 'Try a different search or clear the filters.' : 'There are no published foods yet.'}>
+                  {hasFilters && <Button onClick={clearFilters}>Clear filters</Button>}
+                </EmptyState>
+              </Card>
+            )}
+            {data && data.items.length > 0 && (
+              <div className={loading ? 'opacity-60 transition-opacity' : 'transition-opacity'}>
+                <p className="mb-3 text-sm text-muted">{data.pagination.total} {data.pagination.total === 1 ? 'food' : 'foods'}</p>
+                <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-4">
+                  {data.items.map((food) => <FoodCard key={food.id} food={food} carry={carry} signedIn={Boolean(user)} adding={addingId === food.id} onOpen={setSheetFood} onQuickAdd={quickAdd} />)}
+                </ul>
+                <Pagination page={page} totalPages={data.pagination.totalPages} onChange={(p) => setParam('page', p > 1 ? String(p) : '')} />
+              </div>
+            )}
+          </section>
         </div>
-        <Select label="Sort by" value={sort} onChange={(e) => setParam('sort', e.target.value === 'name' ? '' : e.target.value)} options={SORT_OPTIONS} className="[&>label]:sr-only" />
+        {user && <aside aria-label="Your day" className="hidden lg:block"><div className="sticky top-20"><DaySummary date={diaryDate} /></div></aside>}
       </div>
 
-      <DietChips value={resolved.diet} onChange={chooseDiet} fromProfile={resolved.fromProfile} noun="foods" className="mt-4" />
-
-      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Cuisine">
-        {CUISINE_FILTERS.map(({ value, label }) => {
-          const active = cuisine === value;
-          return (
-            <button key={value || 'all'} type="button" aria-pressed={active} onClick={() => setParam('cuisine', value)}
-              className={`min-h-[40px] rounded-full border px-4 text-sm font-medium transition-colors ${active ? 'border-brand-700 bg-brand-700 text-white' : 'border-line bg-card text-ink hover:bg-brand-50'}`}>{label}</button>
-          );
-        })}
-      </div>
-
-      <div className="mt-5" role="group" aria-label="Categories">
-        <div className="-mx-4 flex gap-2 overflow-x-auto px-4 py-1 scrollbar-none sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
-          {[{ id: '', slug: '', name: 'All' }, ...(categories.data ?? [])].map((c) => (
-            <CategoryChip key={c.id || 'all'} category={c} active={category === c.slug} onPick={(slug) => setParam('category', slug)} />
-          ))}
-        </div>
-        {categories.error && <p className="mt-2 text-xs text-danger">Could not load categories.</p>}
-      </div>
-
-      {showSampleNote && (
-        <p className="mt-4 rounded-xl bg-brand-50 px-4 py-3 text-sm text-brand-800">
-          Some values here are approximate sample data and have not been verified. Check food labels for exact figures.
-        </p>
-      )}
-
-      <section aria-label="Results" aria-live="polite" className="mt-6">
-        {loading && (
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3" role="status" aria-label="Loading foods">
-            {Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className="h-32" />)}
-          </div>
-        )}
-        {error && <Card><EmptyState title="Could not load foods" description={error.message}><Button onClick={reload}>Try again</Button></EmptyState></Card>}
-        {data && data.items.length === 0 && (
-          <Card>
-            <EmptyState icon={SearchX} title="No foods found" description={hasFilters ? 'Try a different search or clear the filters.' : 'There are no published foods yet.'}>
-              {hasFilters && <Button onClick={clearFilters}>Clear filters</Button>}
-            </EmptyState>
-          </Card>
-        )}
-        {data && data.items.length > 0 && (
-          <>
-            <p className="mb-3 text-sm text-muted">{data.pagination.total} {data.pagination.total === 1 ? 'food' : 'foods'}</p>
-            <ul className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3">
-              {data.items.map((food) => <FoodCard key={food.id} food={food} carry={carry} signedIn={Boolean(user)} adding={addingId === food.id} onOpen={setSheetFood} onQuickAdd={quickAdd} />)}
-            </ul>
-            <Pagination page={page} totalPages={data.pagination.totalPages} onChange={(p) => setParam('page', p > 1 ? String(p) : '')} />
-          </>
-        )}
-      </section>
-      </div>
-      {user && <aside aria-label="Your day" className="hidden lg:block"><div className="sticky top-6"><DaySummary date={diaryDate} /></div></aside>}
-      </div>
-
+      <FoodFilterSheet open={filtersOpen} onClose={() => setFiltersOpen(false)} cuisine={cuisine} category={category} sort={sort} categories={categories.data} count={data?.pagination.total}
+        onChange={setParam} onClear={() => { setParams((prev) => { const next = new URLSearchParams(); if (prev.get('diet')) next.set('diet', prev.get('diet')); if (prev.get('meal')) next.set('meal', prev.get('meal')); if (prev.get('date')) next.set('date', prev.get('date')); return next; }, { replace: true }); setSearch(''); }} />
       {user && <QuickAddSheet food={sheetFood} mealType={activeMeal} onMealChange={setActiveMeal} date={diaryDate} onClose={() => setSheetFood(null)} />}
       {user && <MealTray mealType={activeMeal} date={diaryDate} />}
     </div>

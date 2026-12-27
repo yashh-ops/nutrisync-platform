@@ -9,7 +9,7 @@ import { defineConfig } from 'vite';
 //   - while developing, the list is rebuilt on every request, so a new file shows up after a page refresh;
 //   - in a production build, the list is written into the build output.
 const IMAGES_DIR = fileURLToPath(new URL('./public/images/', import.meta.url));
-const IMAGE_FILE = /\.(jpe?g|png|webp)$/i;
+const IMAGE_FILE = /\.(jpe?g|png|webp|avif)$/i;
 
 function scanLocalImages() {
   const manifest = {};

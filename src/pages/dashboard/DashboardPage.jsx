@@ -15,6 +15,7 @@ import GoalsSnapshot from '../progress/GoalsSnapshot.jsx';
 import HydrationSnapshot from '../hydration/HydrationSnapshot.jsx';
 import WorkoutSnapshot from '../workouts/WorkoutSnapshot.jsx';
 import DashboardHero from './DashboardHero.jsx';
+import Disclosure from '../../components/ui/Disclosure.jsx';
 import QuickLog, { loggingStreak } from './QuickLog.jsx';
 import TodayCard from './TodayCard.jsx';
 import TodayMeals from './TodayMeals.jsx';
@@ -48,7 +49,7 @@ export default function DashboardPage() {
   // The managed banner if an admin made one; otherwise one built from today's real numbers.
   const managed = content?.hero?.dashboard;
   const fallback = data && (data.target
-    ? { title: data.progress.remaining.calories >= 0 ? `${data.progress.remaining.calories.toLocaleString()} kcal left today` : 'Calories are above target today', body: data.totals.entryCount ? `${data.totals.calories.toLocaleString()} kcal logged so far.` : 'Nothing logged yet. Start with the next meal.', link: { url: `/foods?meal=${mealForNow()}&date=${today}&focus=1`, label: 'Add food' } }
+    ? { title: data.progress.remaining.calories >= 0 ? `${data.progress.remaining.calories.toLocaleString()} kcal left today` : 'Calories are above target today', body: data.totals.entryCount ? `${data.totals.calories.toLocaleString()} kcal logged so far.` : 'Nothing logged yet. Start with the next meal.', link: { url: `/add-food?meal=${mealForNow()}`, label: 'Add food' } }
     : { title: 'Set your daily targets', body: 'A few details give you a calorie and macro target to follow.', link: { url: '/onboarding', label: 'Add your details' } });
   const hero = managed ?? fallback;
   const suggestions = data ? nextUp(data, new Date().getHours()) : [];
@@ -57,42 +58,41 @@ export default function DashboardPage() {
     <div className="mx-auto max-w-6xl space-y-5 md:space-y-6">
       <DashboardHero greeting={greeting} first={first} dateLine={dateLine} hero={hero} streak={streak} />
 
-      {/* On a phone the quick actions come first, because they are what people open the app to do. */}
+      <QuickLog date={today} />
+
       <div className="grid grid-cols-1 gap-5 md:gap-6 lg:grid-cols-12">
-        <div className="order-2 lg:order-1 lg:col-span-5">
-          {loading && !data && <div role="status" aria-label="Loading today"><Skeleton className="h-72 w-full" /></div>}
+        <div className="lg:col-span-7">
+          {loading && !data && <div role="status" aria-label="Loading today"><Skeleton className="h-64 w-full" /></div>}
           {error && <Card><EmptyState title="Could not load today" description={error.message}><Button onClick={reload}>Try again</Button></EmptyState></Card>}
           {data && <TodayCard day={data} />}
         </div>
-        <div className="order-1 lg:order-2 lg:col-span-4"><QuickLog date={today} /></div>
-        <div className="order-3 lg:col-span-3"><HydrationSnapshot /></div>
+        <div className="lg:col-span-5"><HydrationSnapshot /></div>
       </div>
 
       {data && (
-        <div className="grid grid-cols-1 gap-5 md:gap-6 lg:grid-cols-3">
-          <WorkoutSnapshot />
-          <TodayMeals day={data} date={today} />
-          <WeekGlance />
+        <div className="grid grid-cols-1 gap-5 md:gap-6 lg:grid-cols-12">
+          <div className="lg:col-span-7"><TodayMeals day={data} date={today} /></div>
+          <div className="lg:col-span-5"><WorkoutSnapshot /></div>
         </div>
       )}
 
       {data && (
-        <div className="grid grid-cols-1 gap-5 md:gap-6 lg:grid-cols-3">
-          <div className="lg:col-span-2"><GoalsSnapshot /></div>
+        <Disclosure title="This week and your goals" summary="Calories for the week, goals and what to do next">
+          <div className="grid grid-cols-1 gap-5 md:gap-6 lg:grid-cols-3">
+            <WeekGlance />
+            <div className="lg:col-span-2"><GoalsSnapshot /></div>
+          </div>
           {suggestions.length > 0 && (
-            <Card as="section" aria-labelledby="next-title" className="border-brand-200 bg-brand-50">
+            <Card as="section" aria-labelledby="next-title" className="mt-5 border-brand-200 bg-brand-50">
               <h2 id="next-title" className="font-display text-2xl font-normal text-ink">Next up</h2>
               <ul className="mt-3 space-y-3">
                 {suggestions.map((s) => (
-                  <li key={s.to} className="text-sm text-ink">
-                    {s.text}{' '}
-                    <Link to={s.to} className="font-semibold text-brand-800 underline underline-offset-2">{s.label}</Link>
-                  </li>
+                  <li key={s.to} className="text-sm text-ink">{s.text}{' '}<Link to={s.to} className="font-semibold text-brand-800 underline underline-offset-2">{s.label}</Link></li>
                 ))}
               </ul>
             </Card>
           )}
-        </div>
+        </Disclosure>
       )}
 
       {data && (

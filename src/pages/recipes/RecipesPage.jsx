@@ -13,7 +13,6 @@ import DietChips from '../../components/food/DietChips.jsx';
 import { RECIPE_CUISINE_FILTERS, cuisineLabel } from '../../constants/foodOptions.js';
 import { dietQuery, resolveDiet } from '../../utils/diet.js';
 import { MEAL_LABELS, MEAL_ORDER } from '../../constants/meals.js';
-import { UI_IMAGES } from '../../constants/uiImages.js';
 import { useAsync } from '../../hooks/useAsync.js';
 import { useAuth } from '../../hooks/useAuth.js';
 import { useDebounced } from '../../hooks/useDebounced.js';
@@ -127,7 +126,7 @@ export default function RecipesPage() {
 
   return (
     <div className="mx-auto max-w-6xl">
-      <PageHeader tone="band" image={UI_IMAGES.bowl} imagePosition="50% 50%" eyebrow="Recipes" title="Healthy recipes, made easy." description="Nutrition is calculated from the foods in each recipe, per serving." />
+      <PageHeader tone="band" eyebrow="Recipes" title="Healthy recipes, made easy." description="Nutrition is calculated from the foods in each recipe, per serving." />
       {planId && user && (
         <p className="mt-3 rounded-xl bg-brand-50 px-4 py-3 text-sm text-brand-800">
           {slot ? 'Tap + to add one serving to your plan, or open a recipe to change the servings.' : 'Choose a recipe to add to your plan.'} <Link to={`/meal-plans/${planId}`} className="font-medium underline">Back to plan</Link>

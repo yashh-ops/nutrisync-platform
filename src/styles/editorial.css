@@ -38,14 +38,14 @@
 
 /* ---------- Dashboard banner: bright studio photograph, text on the left ---------- */
 .ed-studio { position: relative; isolation: isolate; overflow: hidden; border: 1px solid #E3E3D3; border-radius: 0.75rem; background: #ECEEE1; }
-.ed-studio__photo { position: absolute; z-index: -1; right: 0; bottom: 0; width: 100%; height: 11rem; }
+.ed-studio__photo { position: absolute; z-index: -1; right: 0; bottom: 0; width: 100%; height: 8rem; }
 .ed-studio__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 70% 60%;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 40%); mask-image: linear-gradient(to bottom, transparent 0, #000 40%); }
-.ed-studio__body { max-width: 34rem; padding: 1.5rem 1.25rem 12.5rem; }
+.ed-studio__body { max-width: 34rem; padding: 1.25rem 1.25rem 9.5rem; }
 .ed-studio h1 { margin: 0; font-family: Newsreader, Georgia, serif; font-size: 1.125rem; font-weight: 400; letter-spacing: 0; color: #202D24; }
 .ed-studio__date { margin: 0.125rem 0 0; font-size: 0.8125rem; color: #5F6659; }
-.ed-studio--streak .ed-studio__body { padding-top: 4.5rem; }
-.ed-studio h2 { margin: 0.5rem 0 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(2rem, 6.4vw, 3.25rem); line-height: 1.06; letter-spacing: -0.015em; color: #202D24; text-wrap: balance; }
+.ed-studio--streak .ed-studio__body { padding-top: 3.75rem; }
+.ed-studio h2 { margin: 0.5rem 0 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(1.6rem, 5.4vw, 2.5rem); line-height: 1.1; letter-spacing: -0.015em; color: #202D24; text-wrap: balance; }
 .ed-studio__text { margin: 0.75rem 0 0; max-width: 28rem; font-size: 1rem; line-height: 1.55; color: #3F473B; }
 .ed-studio__cta { display: inline-flex; min-height: 44px; align-items: center; gap: 0.5rem; margin-top: 1.25rem; border-radius: 0.5rem; background: #294634; padding: 0 1.25rem; font-size: 0.9375rem; font-weight: 600; color: #F5F4E9; text-decoration: none; transition: background-color 150ms, transform 150ms; }
 .ed-studio__cta:hover { background: #203B2C; }
@@ -55,8 +55,8 @@
 @media (min-width: 768px) {
   .ed-studio__photo { inset: 0 0 0 auto; width: 58%; height: 100%; }
   .ed-studio__photo img { object-position: 60% 62%; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 42%); mask-image: linear-gradient(to right, transparent 0, #000 42%); }
-  .ed-studio__body { padding: 2.25rem 2.5rem 2.5rem; }
-  .ed-studio--streak .ed-studio__body { padding-top: 2.25rem; }
+  .ed-studio__body { padding: 1.75rem 2rem 1.9rem; }
+  .ed-studio--streak .ed-studio__body { padding-top: 1.75rem; }
 }
 
 /* ---------- Dark water card: the glass photograph sits on the right ---------- */
@@ -94,15 +94,3 @@ html { scroll-behavior: smooth; }
 .ed-auth__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 78% 60%;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 45%); mask-image: linear-gradient(to bottom, transparent 0, #000 45%); }
 
-/* ---------- Larger screens: banners get room to breathe and the photograph more of the frame ---------- */
-@media (min-width: 768px) {
-  .ed-studio { min-height: 18rem; }
-  .ed-studio h2 { font-size: clamp(2.25rem, 3.6vw, 3.5rem); }
-  .ed-page { min-height: 14rem; }
-}
-@media (min-width: 1280px) {
-  .ed-studio { min-height: 21rem; }
-  .ed-studio__body { max-width: 42rem; padding: 3rem 3.5rem; }
-  .ed-page__body { padding: 2.75rem 3.5rem; }
-  .ed-hero__copy { max-width: 48rem; }
-}

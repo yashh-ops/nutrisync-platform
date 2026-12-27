@@ -2,6 +2,7 @@ import { ExternalLink } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { Button } from '../../components/ui/Button.jsx';
 import { Thumb } from '../../components/ui/Thumb.jsx';
+import WorkoutVideo from '../../components/workouts/WorkoutVideo.jsx';
 import { Card } from '../../components/ui/Card.jsx';
 import { EmptyState } from '../../components/ui/EmptyState.jsx';
 import { Skeleton } from '../../components/ui/Skeleton.jsx';
@@ -74,7 +75,9 @@ export default function ExerciseDetailPage() {
       {exercise && (
         <div className="mt-4 space-y-6">
           <div>
-            <Thumb src={exercise.image} kind="exercises" slug={exercise.slug} width={1200} ratio="aspect-[16/9]" eager className="mb-5 max-h-80 w-full rounded-xl" />
+            {exercise.videoId
+              ? <WorkoutVideo videoId={exercise.videoId} title={exercise.name} image={exercise.image} kind="exercises" slug={exercise.slug} />
+              : <Thumb src={exercise.image} kind="exercises" slug={exercise.slug} width={1200} ratio="aspect-[16/9]" eager className="mb-5 max-h-80 w-full rounded-xl" />}
             <p className="text-xs text-muted">{CATEGORY_LABELS[exercise.category]} · {DIFFICULTY_LABELS[exercise.difficulty]}</p>
             <h1 className="mt-1 text-2xl font-medium text-ink">{exercise.name}</h1>
             {exercise.description && <p className="mt-3 text-sm text-ink">{exercise.description}</p>}

@@ -54,7 +54,9 @@ api.interceptors.response.use(
     if (!error.response) {
       return Promise.reject(
         new ApiError({
-          message: 'Cannot reach the server. Check your connection and try again.',
+          message: import.meta.env.DEV
+            ? `Cannot reach the server at ${baseURL}. Is the backend running? Open ${baseURL}/health to check.`
+            : 'Cannot reach the server. Check your connection and try again.',
           code: 'NETWORK_ERROR',
           status: 0,
         })

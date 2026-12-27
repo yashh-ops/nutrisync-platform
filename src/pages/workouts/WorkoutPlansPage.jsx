@@ -10,7 +10,6 @@ import { Pagination } from '../../components/ui/Pagination.jsx';
 import { Select } from '../../components/ui/Select.jsx';
 import { Skeleton } from '../../components/ui/Skeleton.jsx';
 import { DIFFICULTY_LABELS, GOAL_LABELS, toOptions } from '../../constants/workoutOptions.js';
-import { UI_IMAGES } from '../../constants/uiImages.js';
 import { useAsync } from '../../hooks/useAsync.js';
 import { useAuth } from '../../hooks/useAuth.js';
 import { useStartWorkout } from '../../hooks/useStartWorkout.js';
@@ -72,7 +71,7 @@ export default function WorkoutPlansPage() {
 
   return (
     <div className="mx-auto max-w-6xl space-y-6">
-      <PageHeader tone="inverse" image={UI_IMAGES.stretch} imagePosition="50% 4%" eyebrow="Workout plans" title="Move your body, feel the difference." description="Ready-made plans you can follow, or build your own from the exercise library." />
+      <PageHeader tone="inverse" eyebrow="Workout plans" title="Move your body, feel the difference." description="Ready-made plans you can follow, or build your own from the exercise library." />
       <WorkoutTabs />
 
       <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-[1fr_14rem]">

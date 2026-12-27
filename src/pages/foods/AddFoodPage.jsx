@@ -7,7 +7,7 @@ import DietChips from '../../components/food/DietChips.jsx';
 import RecentFoods from '../../components/food/RecentFoods.jsx';
 import { Card } from '../../components/ui/Card.jsx';
 import { Skeleton } from '../../components/ui/Skeleton.jsx';
-import { Thumb } from '../../components/ui/Thumb.jsx';
+import FoodPicture from '../../components/food/FoodPicture.jsx';
 import { MEAL_LABELS, MEAL_ORDER } from '../../constants/meals.js';
 import { useAsync } from '../../hooks/useAsync.js';
 import { useAuth } from '../../hooks/useAuth.js';
@@ -98,7 +98,7 @@ export default function AddFoodPage() {
                     return (
                       <li key={food.id} className="flex items-center gap-3 px-3 py-2.5 sm:px-4">
                         <Link to={`/foods/${food.id}`} className="flex min-w-0 flex-1 items-center gap-3" aria-label={`${food.name}: choose a different amount`}>
-                          <Thumb src={food.image} kind="foods" slug={food.slug} width={140} ratio="" className="h-12 w-12 shrink-0 rounded-lg" />
+                          <FoodPicture food={food} width={140} className="h-12 w-12 shrink-0 rounded-lg" />
                           <span className="min-w-0">
                             <span className="block truncate text-base font-medium text-ink">{food.name}</span>
                             <span className="block truncate text-sm text-muted">{portionLabel(food, portion)} · {n.calories} kcal · P {n.proteinG} g</span>

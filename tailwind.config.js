@@ -42,6 +42,7 @@ export default {
       // Motion is used to show state (arriving, filling, opening), never as decoration. All of it is switched off
       // for people who ask for reduced motion (see index.css).
       keyframes: {
+        route: { '0%': { transform: 'scaleX(0)', opacity: '1' }, '70%': { transform: 'scaleX(0.85)', opacity: '1' }, '100%': { transform: 'scaleX(1)', opacity: '0' } },
         rise: { from: { opacity: '0', transform: 'translateY(10px)' }, to: { opacity: '1', transform: 'none' } },
         fade: { from: { opacity: '0' }, to: { opacity: '1' } },
         'sheet-up': { from: { transform: 'translateY(100%)' }, to: { transform: 'none' } },
@@ -51,6 +52,7 @@ export default {
         pop: { from: { opacity: '0', transform: 'scale(0.97)' }, to: { opacity: '1', transform: 'none' } },
       },
       animation: {
+        route: 'route 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both',
         rise: 'rise 480ms cubic-bezier(0.2, 0.7, 0.2, 1) both',
         fade: 'fade 300ms ease-out both',
         'sheet-up': 'sheet-up 340ms cubic-bezier(0.2, 0.8, 0.2, 1) both',
