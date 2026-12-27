@@ -6,10 +6,8 @@ import { SafeLink } from '../../components/common/SafeLink.jsx';
 import SiteBottomNav from '../../components/layout/SiteBottomNav.jsx';
 import { UI_IMAGES } from '../../constants/uiImages.js';
 import { useAuth } from '../../hooks/useAuth.js';
-import { useCountUp } from '../../hooks/useCountUp.js';
 import { usePageMeta } from '../../hooks/usePageMeta.js';
 import { usePublicContent } from '../../hooks/usePublicContent.js';
-import { usePublicCounts } from '../../hooks/usePublicCounts.js';
 import { usePublicSettings } from '../../hooks/usePublicSettings.js';
 import { useImageUrl } from '../../utils/images.js';
 
@@ -25,12 +23,6 @@ const ALSO = [
 ];
 
 const linkClass = 'underline underline-offset-4 decoration-line hover:decoration-brand-700';
-
-// One real figure from the library, counted up once when it appears.
-function Fact({ value, label, to }) {
-  const shown = useCountUp(value, 1100);
-  return <li><Link to={to}><strong>{shown.toLocaleString()}</strong><span>{label}</span></Link></li>;
-}
 
 // Try the product before signing up: type a food, see its calories. Opens the real food list with that search.
 function FoodSearch() {
@@ -68,7 +60,6 @@ export default function HomePage() {
   const footerLinks = content?.navigation?.footer ?? [];
   const sections = (content?.sections ?? []).filter((x) => x.page === 'home');
   const faqs = content?.faqs ?? [];
-  const counts = usePublicCounts();
 
   const managed = content?.hero?.landing;
   const { url: managedPhoto, onError: photoFailed } = useImageUrl({ src: managed?.image, kind: 'content', slug: 'hero-landing', width: 1400 });
@@ -116,14 +107,6 @@ export default function HomePage() {
                 </div>
               </div>
             </div>
-            {counts && (
-              <ul className="ed-hero__facts" aria-label="What is in the library">
-                <Fact value={counts.foods} label="foods with nutrition" to="/foods" />
-                <Fact value={counts.recipes} label="recipes" to="/recipes" />
-                <Fact value={counts.exercises} label="exercises explained" to="/exercises" />
-                <Fact value={counts.plans} label="workout plans" to="/workouts" />
-              </ul>
-            )}
           </div>
         </div>
       </section>

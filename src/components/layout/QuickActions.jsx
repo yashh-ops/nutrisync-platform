@@ -1,24 +1,13 @@
-import { BookOpen, CalendarPlus, Check, ChevronRight, Dumbbell, Droplets, LogOut, Plus, Scale, Search, Target, X } from 'lucide-react';
+import { Apple, BookOpen, CalendarPlus, Check, Droplets, Dumbbell, LogOut, Scale, Target, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { NAV_ITEMS } from '../../constants/navigation.js';
-import { MEAL_LABELS, MEAL_ORDER } from '../../constants/meals.js';
-import { notifyDataChanged, useAsync } from '../../hooks/useAsync.js';
+import { notifyDataChanged } from '../../hooks/useAsync.js';
 import { useAuth } from '../../hooks/useAuth.js';
-import { useDebounced } from '../../hooks/useDebounced.js';
-import { bumpFoodLog } from '../../hooks/useFoodLog.js';
 import { closeQuickAdd, useQuickAdd } from '../../hooks/useQuickAdd.js';
-import { useStartWorkout } from '../../hooks/useStartWorkout.js';
-import { listFoods } from '../../services/foodService.js';
 import { addWater } from '../../services/hydrationService.js';
-import { deleteEntry } from '../../services/mealService.js';
-import { listMyWorkouts, listSessions } from '../../services/workoutLogService.js';
 import { localDateKey } from '../../utils/dates.js';
-import { dietQuery, resolveDiet } from '../../utils/diet.js';
-import { defaultPortion, logFood, portionLabel, previewNutrition } from '../../utils/logFood.jsx';
 import { formatVolume } from '../../utils/units.js';
-import RecentFoods from '../food/RecentFoods.jsx';
-import { Thumb } from '../ui/Thumb.jsx';
 
 // Which meal to suggest by the time of day (device clock).
 export function mealForNow(hour = new Date().getHours()) {
@@ -35,91 +24,46 @@ const MORE = [
   { to: '/progress/goals', icon: Target, label: 'Set a goal' },
 ];
 
-// The one place for things people do many times a day, so none of them needs a page change:
-//  1. pick the meal (already set from the time of day), 2. type a food, 3. tap + . That is the whole food flow.
-// Water is one tap. A workout is one tap to resume, start a saved one, or start an empty one.
-// Opens from the "+" on phones, "Quick add" on desktop, and the dashboard tiles (see hooks/useQuickAdd.js).
+const bigTile = 'flex min-h-[112px] flex-col justify-between rounded-2xl p-4 text-left transition-[transform,background-color] active:scale-[0.98]';
+
+// The "+" menu. Food and workouts each have their own page (/add-food, /start-workout); water is added right here with
+// one tap. Opens from the + in the phone bar and from "Quick add" in the desktop header (see hooks/useQuickAdd.js).
 export default function QuickActions({ onSignOut }) {
-  const { open, meal: requestedMeal, focus } = useQuickAdd();
+  const { open } = useQuickAdd();
   const dialogRef = useRef(null);
-  const searchRef = useRef(null);
   const titleId = useId();
   const location = useLocation();
   const { user } = useAuth();
   const unit = user?.preferences?.volumeUnit ?? 'ml';
-  const today = localDateKey();
-  const [meal, setMeal] = useState(mealForNow());
-  const [text, setText] = useState('');
-  const [allDiets, setAllDiets] = useState(false);
-  const [note, setNote] = useState(null); // the confirmation shown inside the sheet (a toast would sit behind it)
-  const [busy, setBusy] = useState('');
-  const { start, starting } = useStartWorkout();
-  const q = useDebounced(text.trim(), 250);
-
-  const resolved = resolveDiet(user, allDiets ? 'all' : '');
-  const diet = dietQuery(user, resolved);
+  const [busy, setBusy] = useState(0);
+  const [note, setNote] = useState(null);
   const browse = NAV_ITEMS.filter((item) => !item.primary);
 
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
-    if (open && !dialog.open) {
-      dialog.showModal();
-      setMeal(requestedMeal ?? mealForNow());
-      setNote(null);
-      if (focus === 'food') setTimeout(() => searchRef.current?.focus(), 60);
-    }
-    if (!open && dialog.open) {
-      dialog.close();
-      setText('');
-    }
-  }, [open, requestedMeal, focus]);
+    if (open && !dialog.open) { dialog.showModal(); setNote(null); }
+    if (!open && dialog.open) dialog.close();
+  }, [open]);
   useEffect(() => { if (open) closeQuickAdd(); }, [location.pathname]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!note) return undefined;
-    const timer = setTimeout(() => setNote(null), 7000);
+    const timer = setTimeout(() => setNote(null), 5000);
     return () => clearTimeout(timer);
   }, [note]);
 
-  const results = useAsync(async () => (open && q ? listFoods({ q, diet: diet || undefined, limit: 8 }) : null), [open, q, diet]);
-  const workouts = useAsync(async () => (open
-    ? { open: (await listSessions({ status: 'in_progress', limit: 1 })).items[0], saved: (await listMyWorkouts({ page: 1, limit: 3 })).items }
-    : null), [open]);
-
-  async function add(food) {
-    setBusy(food.id);
-    const entry = await logFood({ food, mealType: meal, date: today, quiet: true });
-    setBusy('');
-    if (entry) setNote({ text: `${food.name} added to ${MEAL_LABELS[meal].toLowerCase()}`, detail: `${entry.nutrition?.calories ?? previewNutrition(food, defaultPortion(food)).calories} kcal`, entryId: entry.id });
-  }
-  const recentAdded = ({ entry, name, calories, mealType }) => setNote({ text: `${name} added to ${MEAL_LABELS[mealType].toLowerCase()}`, detail: `${calories} kcal`, entryId: entry.id });
-
-  async function undo() {
-    const id = note?.entryId;
-    setNote(null);
-    if (!id) return;
-    try {
-      await deleteEntry(id);
-      bumpFoodLog();
-    } catch {
-      /* already gone: nothing to undo */
-    }
-  }
-
   async function water(ml) {
-    setBusy(`water${ml}`);
+    setBusy(ml);
     try {
-      await addWater(today, ml);
+      await addWater(localDateKey(), ml);
       notifyDataChanged();
-      setNote({ text: `${formatVolume(ml, unit)} of water added` });
+      setNote({ text: `${formatVolume(ml, unit)} of water added` }); // shown here: a toast would sit behind this dialog
     } catch (error) {
       setNote({ text: error.message, error: true });
     } finally {
-      setBusy('');
+      setBusy(0);
     }
   }
-
-  const searching = q.length > 0;
 
   return (
     <dialog
@@ -127,7 +71,7 @@ export default function QuickActions({ onSignOut }) {
       aria-labelledby={titleId}
       onCancel={(event) => { event.preventDefault(); closeQuickAdd(); }}
       onClick={(event) => event.target === dialogRef.current && closeQuickAdd()}
-      className="sheet m-0 mt-auto max-h-[92dvh] w-full max-w-none overflow-y-auto rounded-b-none rounded-t-3xl border border-line bg-cream p-0 shadow-lift backdrop:bg-ink/40 md:m-auto md:max-h-[88vh] md:w-[calc(100%-2rem)] md:max-w-lg md:rounded-3xl"
+      className="sheet m-0 mt-auto max-h-[92dvh] w-full max-w-none overflow-y-auto rounded-b-none rounded-t-3xl border border-line bg-cream p-0 shadow-lift backdrop:bg-ink/40 md:m-auto md:max-h-[88vh] md:w-[calc(100%-2rem)] md:max-w-md md:rounded-3xl"
     >
       <div className="px-5 pb-safe pt-3">
         <div aria-hidden="true" className="mx-auto h-1 w-10 rounded-full bg-line md:hidden" />
@@ -139,98 +83,36 @@ export default function QuickActions({ onSignOut }) {
           <button type="button" onClick={closeQuickAdd} aria-label="Close" className="-mr-2 flex h-11 w-11 items-center justify-center rounded-full text-muted hover:bg-brand-50"><X className="h-5 w-5" aria-hidden="true" /></button>
         </div>
 
-        {note && (
-          <div role="status" className={`mt-3 flex items-center gap-3 rounded-xl px-4 py-3 text-sm ${note.error ? 'bg-danger/10 text-danger' : 'bg-brand-900 text-white'}`}>
-            {!note.error && <Check className="h-4 w-4 shrink-0 text-brand-200" aria-hidden="true" />}
-            <p className="min-w-0 flex-1"><span className="font-semibold">{note.text}</span>{note.detail && <span className="text-white/70"> · {note.detail}</span>}</p>
-            {note.entryId && <button type="button" onClick={undo} className="rounded-md px-2 py-1 font-semibold text-brand-200 hover:bg-white/10">Undo</button>}
-          </div>
-        )}
+        <div className="mt-4 grid grid-cols-2 gap-3">
+          <Link to={`/add-food?meal=${mealForNow()}`} className={`${bigTile} bg-brand-800 text-cream hover:bg-brand-900`}>
+            <Apple className="h-7 w-7" aria-hidden="true" />
+            <span><span className="block text-lg font-semibold">Add food</span><span className="block text-xs text-cream/75">Search and log a meal</span></span>
+          </Link>
+          <Link to="/start-workout" className={`${bigTile} bg-brand-900 text-cream hover:bg-brand-800`}>
+            <Dumbbell className="h-7 w-7" aria-hidden="true" />
+            <span><span className="block text-lg font-semibold">Start workout</span><span className="block text-xs text-cream/75">Resume, saved or empty</span></span>
+          </Link>
+        </div>
 
-        <section aria-label="Log food" className="mt-4">
-          <div role="group" aria-label="Meal" className="flex gap-1.5">
-            {MEAL_ORDER.map((m) => (
-              <button key={m} type="button" aria-pressed={meal === m} onClick={() => setMeal(m)}
-                className={`min-h-[40px] flex-1 rounded-full border px-2 text-sm font-medium transition-colors ${meal === m ? 'border-brand-800 bg-brand-800 text-cream' : 'border-line bg-card text-ink hover:bg-brand-50'}`}>{MEAL_LABELS[m]}</button>
-            ))}
-          </div>
-          <div className="relative mt-3">
-            <label htmlFor="quick-food" className="sr-only">Search a food to add to {MEAL_LABELS[meal].toLowerCase()}</label>
-            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden="true" />
-            <input id="quick-food" ref={searchRef} type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder="Search a food, for example roti or banana" autoComplete="off"
-              className="w-full rounded-full border border-line bg-card py-3 pl-11 pr-4 text-base" />
-          </div>
-
-          {searching && (
-            <div aria-live="polite" className="mt-3">
-              {results.loading && !results.data && <p role="status" className="px-1 py-3 text-sm text-muted">Searching…</p>}
-              {results.error && <p className="px-1 py-3 text-sm text-danger">Could not search. Check your connection and try again.</p>}
-              {results.data && results.data.items.length === 0 && (
-                <p className="px-1 py-3 text-sm text-muted">No foods found{diet ? ' for your diet' : ''}. {resolved.fromProfile && <button type="button" onClick={() => setAllDiets(true)} className="font-semibold text-brand-700 underline underline-offset-2">Search all foods</button>}</p>
-              )}
-              {results.data && results.data.items.length > 0 && (
-                <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-card">
-                  {results.data.items.map((food) => {
-                    const portion = defaultPortion(food);
-                    return (
-                      <li key={food.id} className="flex items-center gap-3 px-3 py-2">
-                        <Thumb src={food.image} kind="foods" slug={food.slug} width={120} ratio="" className="h-11 w-11 shrink-0 rounded-lg" />
-                        <div className="min-w-0 flex-1">
-                          <p className="truncate text-sm font-medium text-ink">{food.name}</p>
-                          <p className="truncate text-xs text-muted">{portionLabel(food, portion)} · {previewNutrition(food, portion).calories} kcal</p>
-                        </div>
-                        <button type="button" onClick={() => add(food)} disabled={busy !== ''} aria-label={`Add ${food.name} to ${MEAL_LABELS[meal].toLowerCase()}`}
-                          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-700 text-white transition-[transform,background-color] hover:bg-brand-900 active:scale-90 disabled:opacity-60"><Plus className="h-5 w-5" aria-hidden="true" /></button>
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
-              <div className="mt-2 flex items-center justify-between gap-3 text-sm">
-                <Link to={`/foods?q=${encodeURIComponent(q)}&meal=${meal}&date=${today}`} className="font-medium text-brand-700 underline underline-offset-2">Choose a different amount</Link>
-                {resolved.fromProfile && <button type="button" onClick={() => setAllDiets(true)} className="text-muted underline underline-offset-2">Show all diets</button>}
-              </div>
-            </div>
-          )}
-
-          {!searching && open && <RecentFoods mealType={meal} date={today} className="mt-4" onAdded={recentAdded} />}
-        </section>
-
-        <div className="mt-4 flex items-center gap-3 rounded-2xl border border-line bg-card p-3">
+        <div className="mt-3 flex items-center gap-3 rounded-2xl border border-line bg-card p-3">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-800"><Droplets className="h-5 w-5" aria-hidden="true" /></span>
           <p className="flex-1 text-sm font-medium text-ink">Water</p>
           {[250, 500].map((ml) => (
-            <button key={ml} type="button" onClick={() => water(ml)} disabled={busy !== ''}
+            <button key={ml} type="button" onClick={() => water(ml)} disabled={busy !== 0}
               className="min-h-[44px] rounded-lg border border-line bg-cream px-3 text-sm font-semibold text-ink transition-[transform,background-color] active:scale-95 hover:bg-brand-50 disabled:opacity-60">
-              {busy === `water${ml}` ? 'Adding' : `+ ${formatVolume(ml, unit)}`}
+              {busy === ml ? 'Adding' : `+ ${formatVolume(ml, unit)}`}
             </button>
           ))}
         </div>
-
-        <section aria-label="Workout" className="mt-3 rounded-2xl border border-line bg-card p-3">
-          <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-800"><Dumbbell className="h-5 w-5" aria-hidden="true" /></span>
-            <p className="flex-1 text-sm font-medium text-ink">{workouts.data?.open ? `In progress: ${workouts.data.open.name}` : 'Workout'}</p>
-            {workouts.data?.open
-              ? <Link to={`/log/${workouts.data.open.id}`} className="inline-flex min-h-[44px] items-center rounded-lg bg-brand-700 px-4 text-sm font-semibold text-white hover:bg-brand-900">Resume</Link>
-              : <button type="button" onClick={() => start(undefined)} disabled={starting} className="min-h-[44px] rounded-lg bg-brand-700 px-4 text-sm font-semibold text-white transition-[transform,background-color] active:scale-95 hover:bg-brand-900 disabled:opacity-60">{starting ? 'Starting' : 'Start empty'}</button>}
-          </div>
-          {!workouts.data?.open && workouts.data?.saved.length > 0 && (
-            <ul className="mt-2 divide-y divide-line border-t border-line">
-              {workouts.data.saved.map((w) => (
-                <li key={w.id} className="flex items-center gap-3 py-2">
-                  <p className="min-w-0 flex-1 truncate text-sm text-ink">{w.name}</p>
-                  <button type="button" onClick={() => start({ type: 'custom', workoutId: w.id })} disabled={starting} className="min-h-[40px] rounded-lg border border-line bg-cream px-3 text-sm font-semibold text-ink hover:bg-brand-50 disabled:opacity-60">Start</button>
-                </li>
-              ))}
-            </ul>
-          )}
-          <Link to="/workouts" className="mt-2 inline-flex min-h-[40px] items-center gap-1 text-sm font-medium text-brand-700 underline underline-offset-2">Choose a plan<ChevronRight className="h-4 w-4" aria-hidden="true" /></Link>
-        </section>
+        {note && (
+          <p role="status" className={`mt-2 flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm ${note.error ? 'bg-danger/10 text-danger' : 'bg-brand-900 text-white'}`}>
+            {!note.error && <Check className="h-4 w-4 shrink-0 text-brand-200" aria-hidden="true" />}{note.text}
+          </p>
+        )}
 
         <div className="mt-3 grid grid-cols-2 gap-2">
           {MORE.map(({ to, icon: Icon, label }) => (
-            <Link key={to} to={to} className="flex min-h-[48px] items-center gap-2.5 rounded-xl border border-line bg-card px-3 text-sm font-medium text-ink transition-colors hover:bg-brand-50">
+            <Link key={to} to={to} className="flex min-h-[52px] items-center gap-2.5 rounded-xl border border-line bg-card px-3 text-sm font-medium text-ink transition-colors hover:bg-brand-50">
               <Icon className="h-4 w-4 shrink-0 text-brand-700" aria-hidden="true" />{label}
             </Link>
           ))}

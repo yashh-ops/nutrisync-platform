@@ -1,44 +1,42 @@
 import { Plus } from 'lucide-react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { NAV_ITEMS } from '../../constants/navigation.js';
-import { FloatingBar, barLink } from './FloatingBar.jsx';
 import { openQuickAdd, useQuickAdd } from '../../hooks/useQuickAdd.js';
+import { FloatingBar, barLink } from './FloatingBar.jsx';
 
-// Slim floating bar (see FloatingBar): Home, Diary, [+], Workouts, Progress. Icons only, except the current page,
-// which shows its name. The "+" opens Quick actions, where everything else lives (meal plans, foods, recipes,
-// water, profile) together with sign out. Profile is also the avatar in the header.
+// The phone bar: Home, Diary, [+], Workouts, Progress, each with its name. The raised "+" in the middle opens the
+// "Add to today" menu (food, workout, water, weight and the rest of the app, with sign out). Profile is the avatar in the header.
 export default function BottomNav() {
   const { open } = useQuickAdd();
   const location = useLocation();
   const primary = NAV_ITEMS.filter((item) => item.primary);
   const left = primary.slice(0, 2);
   const right = primary.slice(2);
-  const elsewhere = NAV_ITEMS.filter((item) => !item.primary).some((item) => location.pathname.startsWith(item.to));
+  const adding = open || ['/add-food', '/start-workout'].includes(location.pathname);
   const renderSlot = ({ to, label, icon: Icon }) => (
-    <li key={to}>
-      <NavLink to={to} aria-label={label} className={barLink}>
-        {({ isActive }) => (<><Icon className="h-[18px] w-[18px]" aria-hidden="true" />{isActive && <span className="animate-fade">{label}</span>}</>)}
+    <li key={to} className="flex-1">
+      <NavLink to={to} className={(state) => `${barLink(state)} w-full`}>
+        <Icon className="h-[22px] w-[22px]" aria-hidden="true" />
+        <span>{label}</span>
       </NavLink>
     </li>
   );
 
   return (
-    <>
-      <FloatingBar>
-        {left.map(renderSlot)}
-        <li>
-          <button
-            type="button"
-            onClick={() => openQuickAdd({ focus: 'food' })}
-            aria-haspopup="dialog"
-            aria-label="Quick actions"
-            className={`mx-1 flex h-11 w-11 items-center justify-center rounded-full text-white transition-[transform,background-color] active:scale-90 ${elsewhere ? 'bg-brand-400' : 'bg-brand-600 hover:bg-brand-400'}`}
-          >
-            <Plus className={`h-5 w-5 transition-transform duration-300 ${open ? 'rotate-45' : ''}`} aria-hidden="true" />
-          </button>
-        </li>
-        {right.map(renderSlot)}
-      </FloatingBar>
-    </>
+    <FloatingBar>
+      {left.map(renderSlot)}
+      <li className="-mt-8 px-1">
+        <button
+          type="button"
+          onClick={() => openQuickAdd()}
+          aria-haspopup="dialog"
+          aria-label="Add to today"
+          className={`flex h-14 w-14 items-center justify-center rounded-full text-brand-900 shadow-float ring-[5px] ring-cream transition-[transform,background-color] active:scale-90 ${adding ? 'bg-brand-200' : 'bg-cream hover:bg-white'}`}
+        >
+          <Plus className={`h-7 w-7 transition-transform duration-300 ${open ? 'rotate-45' : ''}`} aria-hidden="true" />
+        </button>
+      </li>
+      {right.map(renderSlot)}
+    </FloatingBar>
   );
 }

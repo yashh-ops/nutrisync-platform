@@ -1,15 +1,24 @@
-import { LogOut } from 'lucide-react';
+import { Apple, Dumbbell, LogOut } from 'lucide-react';
 import { Link, NavLink } from 'react-router-dom';
 import { NAV_ITEMS } from '../../constants/navigation.js';
 import { Avatar } from '../common/Avatar.jsx';
 import { Logo } from '../common/Logo.jsx';
 import { Button } from '../ui/Button.jsx';
+import { mealForNow } from './QuickActions.jsx';
 
 export default function Sidebar({ user, onSignOut, signingOut }) {
   return (
     <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-line bg-card px-4 py-6 md:flex">
       <Link to="/dashboard" aria-label="NutriSync home" className="px-2"><Logo /></Link>
-      <nav aria-label="Main" className="mt-8 flex-1 space-y-0.5 overflow-y-auto">
+      <div className="mt-6 grid grid-cols-2 gap-2">
+        <Link to={`/add-food?meal=${mealForNow()}`} className="flex min-h-[64px] flex-col items-start justify-between rounded-xl bg-brand-800 p-3 text-cream transition-colors hover:bg-brand-900">
+          <Apple className="h-5 w-5" aria-hidden="true" /><span className="text-sm font-semibold">Add food</span>
+        </Link>
+        <Link to="/start-workout" className="flex min-h-[64px] flex-col items-start justify-between rounded-xl bg-brand-100 p-3 text-brand-900 transition-colors hover:bg-brand-200">
+          <Dumbbell className="h-5 w-5" aria-hidden="true" /><span className="text-sm font-semibold">Workout</span>
+        </Link>
+      </div>
+      <nav aria-label="Main" className="mt-6 flex-1 space-y-0.5 overflow-y-auto">
         {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
           <NavLink
             key={to}

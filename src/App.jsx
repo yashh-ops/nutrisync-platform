@@ -15,6 +15,7 @@ import UnauthorizedPage from './pages/errors/UnauthorizedPage.jsx';
 import ExerciseDetailPage from './pages/exercises/ExerciseDetailPage.jsx';
 import ExercisesPage from './pages/exercises/ExercisesPage.jsx';
 import FoodDetailPage from './pages/foods/FoodDetailPage.jsx';
+import AddFoodPage from './pages/foods/AddFoodPage.jsx';
 import FoodsPage from './pages/foods/FoodsPage.jsx';
 import HomePage from './pages/home/HomePage.jsx';
 import TemplateDetailPage from './pages/meal-plans/TemplateDetailPage.jsx';
@@ -26,6 +27,7 @@ import RecipeDetailPage from './pages/recipes/RecipeDetailPage.jsx';
 import RecipesPage from './pages/recipes/RecipesPage.jsx';
 import MyWorkoutFormPage from './pages/workouts/MyWorkoutFormPage.jsx';
 import MyWorkoutsPage from './pages/workouts/MyWorkoutsPage.jsx';
+import StartWorkoutPage from './pages/workouts/StartWorkoutPage.jsx';
 import WorkoutHistoryPage from './pages/workouts/WorkoutHistoryPage.jsx';
 import WorkoutSessionPage from './pages/workouts/WorkoutSessionPage.jsx';
 import WorkoutPlanDetailPage from './pages/workouts/WorkoutPlanDetailPage.jsx';
@@ -100,6 +102,8 @@ export default function App() {
             <Route element={<AppLayout />}>
               <Route path="/dashboard" element={<DashboardPage />} />
               <Route path="/diary" element={<DiaryPage />} />
+              <Route path="/add-food" element={<AddFoodPage />} />
+              <Route path="/start-workout" element={<StartWorkoutPage />} />
               <Route path="/hydration" element={<HydrationPage />} />
               <Route path="/meal-plans" element={<MealPlansPage />} />
               <Route path="/meal-plans/templates" element={<TemplatesPage />} />

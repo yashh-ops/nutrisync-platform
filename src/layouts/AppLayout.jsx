@@ -50,10 +50,10 @@ export default function AppLayout() {
     <div className="flex min-h-screen">
       <Sidebar user={user} onSignOut={handleSignOut} signingOut={signingOut} />
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="hidden items-center justify-between gap-4 bg-cream px-10 py-4 md:flex">
+        <header className="sticky top-0 z-10 hidden items-center justify-between gap-4 bg-cream/95 px-8 py-4 backdrop-blur md:flex xl:px-12">
           <TopSearch />
           <div className="flex items-center gap-3">
-            <Button size="sm" onClick={() => openQuickAdd({ focus: 'food' })} aria-haspopup="dialog"><Plus className="h-4 w-4" aria-hidden="true" />Quick add</Button>
+            <Button size="sm" onClick={() => openQuickAdd()} aria-haspopup="dialog"><Plus className="h-4 w-4" aria-hidden="true" />Quick add</Button>
             <Link to="/profile" aria-label="Your profile"><Avatar name={user.name} className="h-9 w-9 text-sm" /></Link>
           </div>
         </header>
@@ -61,7 +61,7 @@ export default function AppLayout() {
           <Logo />
           <Link to="/profile" aria-label="Your profile"><Avatar name={user.name} /></Link>
         </header>
-        <main className="flex-1 px-4 pb-28 pt-2 md:px-10 md:pb-10 md:pt-2">
+        <main className="flex-1 px-4 pb-32 pt-2 md:px-8 md:pb-12 md:pt-2 xl:px-12">
           <div key={location.pathname} className="animate-rise"><Outlet /></div>
         </main>
       </div>

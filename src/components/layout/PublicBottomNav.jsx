@@ -15,9 +15,9 @@ export default function PublicBottomNav() {
   return (
     <FloatingBar>
       {ITEMS.map(({ to, label, icon: Icon, end }) => (
-        <li key={to}>
-          <NavLink to={to} end={end} aria-label={label} className={barLink}>
-            {({ isActive }) => (<><Icon className="h-[18px] w-[18px]" aria-hidden="true" />{isActive && <span>{label}</span>}</>)}
+        <li key={to} className="flex-1">
+          <NavLink to={to} end={end} className={(state) => `${barLink(state)} w-full`}>
+            <Icon className="h-[22px] w-[22px]" aria-hidden="true" /><span>{label}</span>
           </NavLink>
         </li>
       ))}
