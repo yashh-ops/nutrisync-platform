@@ -1,4 +1,4 @@
-import { Clock, Plus, Search, SearchX, Users } from 'lucide-react';
+import { Clock, Plus, Search, SearchX, SlidersHorizontal, Users } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import { PageHeader } from '../../components/common/PageHeader.jsx';
@@ -9,9 +9,10 @@ import { Card } from '../../components/ui/Card.jsx';
 import { EmptyState } from '../../components/ui/EmptyState.jsx';
 import { Pagination } from '../../components/ui/Pagination.jsx';
 import { Skeleton } from '../../components/ui/Skeleton.jsx';
-import DietChips from '../../components/food/DietChips.jsx';
+import FilterSheet, { sheetChip } from '../../components/ui/FilterSheet.jsx';
+import TabRow from '../../components/ui/TabRow.jsx';
 import { RECIPE_CUISINE_FILTERS, cuisineLabel } from '../../constants/foodOptions.js';
-import { dietQuery, resolveDiet } from '../../utils/diet.js';
+import { DIET_CHIPS, dietQuery, resolveDiet } from '../../utils/diet.js';
 import { MEAL_LABELS, MEAL_ORDER } from '../../constants/meals.js';
 import { useAsync } from '../../hooks/useAsync.js';
 import { useAuth } from '../../hooks/useAuth.js';
@@ -118,6 +119,8 @@ export default function RecipesPage() {
     [q, mealType, cuisine, diet, page]
   );
   const hasFilters = Boolean(q || mealType || cuisine || dietParam);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const moreActive = [cuisine, dietParam].filter(Boolean).length;
 
   function clearFilters() {
     setSearch('');
@@ -126,45 +129,41 @@ export default function RecipesPage() {
 
   return (
     <div className="mx-auto max-w-6xl">
-      <PageHeader tone="band" eyebrow="Recipes" title="Healthy recipes, made easy." description="Nutrition is calculated from the foods in each recipe, per serving." />
+      <PageHeader tone="compact" title="Recipes" description="Nutrition is calculated from the foods in each recipe, per serving." />
       {planId && user && (
         <p className="mt-3 rounded-xl bg-brand-50 px-4 py-3 text-sm text-brand-800">
           {slot ? 'Tap + to add one serving to your plan, or open a recipe to change the servings.' : 'Choose a recipe to add to your plan.'} <Link to={`/meal-plans/${planId}`} className="font-medium underline">Back to plan</Link>
         </p>
       )}
 
-      <div className="mt-6">
-        <label htmlFor="recipe-search" className="sr-only">Search recipes</label>
-        <div className="relative max-w-2xl">
+      <div className="flex gap-2">
+        <div className="relative flex-1">
+          <label htmlFor="recipe-search" className="sr-only">Search recipes</label>
           <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden="true" />
           <input id="recipe-search" type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search recipes, for example paneer or poha"
             className="w-full rounded-full border border-line bg-card py-3 pl-11 pr-4 text-sm" />
         </div>
+        <button type="button" onClick={() => setFiltersOpen(true)} aria-haspopup="dialog"
+          className="flex min-h-[46px] shrink-0 items-center gap-2 rounded-full border border-line bg-card px-4 text-sm font-medium text-ink transition-colors hover:bg-brand-50">
+          <SlidersHorizontal className="h-4 w-4" aria-hidden="true" /><span>Filters</span>
+          {moreActive > 0 && <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-brand-800 px-1 text-xs font-semibold text-cream">{moreActive}</span>}
+        </button>
       </div>
 
-      <DietChips value={resolved.diet} onChange={chooseDiet} fromProfile={resolved.fromProfile} noun="recipes" className="mt-4" />
+      <TabRow label="Meal" className="mt-3" value={mealType} onChange={(v) => setParam('mealType', v)} options={[{ value: '', label: 'All meals' }, ...MEAL_ORDER.map((m) => ({ value: m, label: MEAL_LABELS[m] }))]} />
+      {resolved.fromProfile && <p className="mt-2 text-xs text-muted">Showing recipes that fit your diet. <button type="button" onClick={() => setFiltersOpen(true)} className="font-medium text-brand-700 underline underline-offset-2">Change</button></p>}
 
-      <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 py-0.5 scrollbar-none sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Cuisine">
-        {RECIPE_CUISINE_FILTERS.map(({ value, label }) => {
-          const active = cuisine === value;
-          return (
-            <button key={value || 'all'} type="button" aria-pressed={active} onClick={() => setParam('cuisine', value)}
-              className={`min-h-[40px] rounded-full border px-4 text-sm font-medium transition-colors ${active ? 'border-brand-700 bg-brand-700 text-white' : 'border-line bg-card text-ink hover:bg-brand-50'}`}>{label}</button>
-          );
-        })}
-      </div>
-
-      <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Meal type">
-        {[{ value: '', label: 'All' }, ...MEAL_ORDER.map((m) => ({ value: m, label: MEAL_LABELS[m] }))].map(({ value, label }) => {
-          const active = mealType === value;
-          return (
-            <button key={value || 'all'} type="button" aria-pressed={active} onClick={() => setParam('mealType', value)}
-              className={`min-h-[40px] rounded-full border px-4 text-sm font-medium transition-colors ${active ? 'border-brand-800 bg-brand-800 text-cream' : 'border-line bg-card text-ink hover:bg-brand-50'}`}>
-              {label}
-            </button>
-          );
-        })}
-      </div>
+      <FilterSheet open={filtersOpen} onClose={() => setFiltersOpen(false)} count={data?.pagination.total} noun="recipes"
+        onClear={() => { setSearch(''); setParams(Object.fromEntries(carryParams), { replace: true }); }}>
+        <fieldset className="mt-4">
+          <legend className="text-sm font-medium text-ink">Diet</legend>
+          <div className="mt-2 flex flex-wrap gap-2">{DIET_CHIPS.map(({ value, label }) => <button key={value || 'all'} type="button" aria-pressed={resolved.diet === value} onClick={() => chooseDiet(value)} className={sheetChip(resolved.diet === value)}>{label}</button>)}</div>
+        </fieldset>
+        <fieldset className="mt-5">
+          <legend className="text-sm font-medium text-ink">Cuisine</legend>
+          <div className="mt-2 flex flex-wrap gap-2">{RECIPE_CUISINE_FILTERS.map(({ value, label }) => <button key={value || 'all'} type="button" aria-pressed={cuisine === value} onClick={() => setParam('cuisine', value)} className={sheetChip(cuisine === value)}>{label}</button>)}</div>
+        </fieldset>
+      </FilterSheet>
 
       {data?.items.some((r) => r.isSample) && (
         <p className="mt-4 rounded-xl bg-brand-50 px-4 py-3 text-sm text-brand-800">

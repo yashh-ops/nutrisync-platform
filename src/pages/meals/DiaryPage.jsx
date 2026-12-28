@@ -90,7 +90,7 @@ export default function DiaryPage() {
                   <h2 id={`meal-${type}`} className="text-base font-semibold text-ink">
                     {MEAL_LABELS[type]} <span className="text-sm font-normal text-muted">{meal.totals.calories > 0 && `· ${meal.totals.calories} kcal`}</span>
                   </h2>
-                  <Link to={`/foods?meal=${type}&date=${date}&focus=1`} className="inline-flex min-h-[40px] items-center gap-1 rounded-md border border-line px-3 py-1.5 text-sm font-medium text-brand-700 hover:bg-brand-50">
+                  <Link to={`/add-food?meal=${type}&date=${date}`} className="inline-flex min-h-[40px] items-center gap-1 rounded-md border border-line px-3 py-1.5 text-sm font-medium text-brand-700 hover:bg-brand-50">
                     <Plus className="h-4 w-4" aria-hidden="true" /> Add food
                   </Link>
                 </div>

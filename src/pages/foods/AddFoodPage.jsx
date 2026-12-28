@@ -6,6 +6,8 @@ import DaySummary from '../../components/food/DaySummary.jsx';
 import DietChips from '../../components/food/DietChips.jsx';
 import RecentFoods from '../../components/food/RecentFoods.jsx';
 import { Card } from '../../components/ui/Card.jsx';
+import TabRow from '../../components/ui/TabRow.jsx';
+import { quickPicksFor } from '../../constants/quickPicks.js';
 import { Skeleton } from '../../components/ui/Skeleton.jsx';
 import FoodPicture from '../../components/food/FoodPicture.jsx';
 import { MEAL_LABELS, MEAL_ORDER } from '../../constants/meals.js';
@@ -64,21 +66,16 @@ export default function AddFoodPage() {
 
       <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_19rem]">
         <div className="min-w-0">
-          <div role="group" aria-label="Meal" className="flex gap-2">
-            {MEAL_ORDER.map((m) => (
-              <button key={m} type="button" aria-pressed={meal === m} onClick={() => setMeal(m)}
-                className={`min-h-[44px] flex-1 rounded-full border px-2 text-sm font-medium transition-colors ${meal === m ? 'border-brand-800 bg-brand-800 text-cream' : 'border-line bg-card text-ink hover:bg-brand-50'}`}>{MEAL_LABELS[m]}</button>
-            ))}
-          </div>
+          <TabRow label="Meal" value={meal} onChange={setMeal} options={MEAL_ORDER.map((m) => ({ value: m, label: MEAL_LABELS[m] }))} />
 
-          <div className="relative mt-4">
+          <div className="relative mt-5">
             <label htmlFor="add-food-search" className="sr-only">Search a food</label>
             <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" aria-hidden="true" />
             <input id="add-food-search" ref={searchRef} type="search" value={text} onChange={(e) => setText(e.target.value)} autoComplete="off"
               placeholder="Search a food, for example roti, paneer or banana" className="w-full rounded-full border border-line bg-card py-3.5 pl-12 pr-4 text-base shadow-soft" />
           </div>
 
-          <DietChips value={resolved.diet} onChange={chooseDiet} fromProfile={resolved.fromProfile} noun="foods" className="mt-3" />
+          <DietChips value={resolved.diet} onChange={chooseDiet} fromProfile={resolved.fromProfile} noun="foods" className="mt-4" />
 
           {q ? (
             <section aria-label="Search results" aria-live="polite" className="mt-5">
@@ -114,9 +111,17 @@ export default function AddFoodPage() {
               <p className="mt-3 text-sm text-muted">Need a different amount? Tap the food's name. <Link to={`/foods?q=${encodeURIComponent(q)}&meal=${meal}&date=${date}`} className="font-medium text-brand-700 underline underline-offset-2">Open in the food browser</Link></p>
             </section>
           ) : (
-            <div className="mt-6">
+            <div className="mt-7 space-y-7">
+              <section aria-label={`Quick picks for ${MEAL_LABELS[meal].toLowerCase()}`}>
+                <h2 className="font-display text-xl font-normal text-ink">Quick picks for {MEAL_LABELS[meal].toLowerCase()}</h2>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {quickPicksFor(meal, resolved.diet).map((name) => (
+                    <li key={name}><button type="button" onClick={() => setText(name)} className="min-h-[44px] rounded-full border border-line bg-card px-4 text-sm font-medium text-ink transition-colors hover:border-brand-700 hover:bg-brand-50 active:scale-95">{name}</button></li>
+                  ))}
+                </ul>
+              </section>
               <RecentFoods mealType={meal} date={date} />
-              <p className="mt-5 text-sm text-muted">Want to browse by category or cuisine instead? <Link to={`/foods?meal=${meal}&date=${date}`} className="font-medium text-brand-700 underline underline-offset-2">Open the food browser</Link>. Planning rather than logging? <Link to="/recipes" className="font-medium text-brand-700 underline underline-offset-2">Browse recipes</Link>.</p>
+              <p className="text-sm text-muted">Looking for something else? Type it above, or <Link to={`/foods?meal=${meal}&date=${date}`} className="font-medium text-brand-700 underline underline-offset-2">browse every food</Link>.</p>
             </div>
           )}
         </div>

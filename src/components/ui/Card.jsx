@@ -3,7 +3,7 @@
 export function Card({ as: Tag = 'div', className = '', children, ...props }) {
   const ownPadding = /(^|\s)p-\d/.test(className);
   return (
-    <Tag className={`rounded-2xl border border-line bg-card ${ownPadding ? '' : 'p-5'} shadow-soft ${className}`} {...props}>
+    <Tag className={`rounded-2xl border border-line bg-card ${ownPadding ? '' : 'p-5'} ${className}`} {...props}>
       {children}
     </Tag>
   );

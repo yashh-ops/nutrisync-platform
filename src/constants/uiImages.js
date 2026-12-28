@@ -6,5 +6,8 @@ const dir = '/images/ui/';
 export const UI_IMAGES = {
   heroDumbbell: `${dir}hero-dumbbell.jpg`,
   studio: `${dir}studio.jpg`,
+  smoothie: `${dir}smoothie.jpg`,
+  stretch: `${dir}woman-stretch.jpg`,
+  bowl: `${dir}bowl-hero.jpg`,
   glass: `${dir}glass.jpg`,
 };

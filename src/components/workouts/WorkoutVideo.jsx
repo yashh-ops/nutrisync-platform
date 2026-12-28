@@ -76,7 +76,7 @@ export default function WorkoutVideo({ videoId, title, image, kind, slug }) {
   return (
     <figure className="mb-5">
       <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-brand-900">
-        <div ref={holder} className={`absolute inset-0 [&_iframe]:h-full [&_iframe]:w-full ${state === 'playing' ? '' : 'pointer-events-none opacity-0'}`} />
+        <div ref={holder} className={`wv-frame absolute inset-0 ${state === 'playing' ? '' : 'pointer-events-none opacity-0'}`} />
         {state !== 'playing' && (
           <>
             {poster && <img src={poster} alt="" onError={posterFailed} className="absolute inset-0 h-full w-full object-cover" decoding="async" />}

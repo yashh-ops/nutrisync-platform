@@ -94,3 +94,8 @@ html { scroll-behavior: smooth; }
 .ed-auth__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 78% 60%;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 45%); mask-image: linear-gradient(to bottom, transparent 0, #000 45%); }
 
+
+/* The YouTube player must fill its 16:9 frame exactly. The player API sets its own width and height on the iframe, so this
+   is forced here (it was rendering small in the corner of the frame on phones). */
+.wv-frame, .wv-frame > div { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wv-frame iframe { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; max-width: none !important; border: 0 !important; }
